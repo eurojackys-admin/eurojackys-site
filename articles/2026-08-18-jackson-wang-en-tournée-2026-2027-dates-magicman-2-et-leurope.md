@@ -26,6 +26,9 @@ body_en: >-
   And the day it drops, we'll probably be the first ones screaming.
 
 
+  [See upcoming dates in the EuroJackys calendar](https://eurojackys.com/en/calendar/).
+
+
   Confirmed dates
 
 
@@ -52,12 +55,18 @@ body_en: >-
 
   Ningbo	      5-6 December 2026	            Ningbo Olympic Sports Centre
 
+  Chengdu — 11 December 2026 (show went ahead); 12 December 2026 (cancelled) — Wuliangye Sports Centre Gymnasium
+
+  Hefei — 19–20 December 2026 — Hefei Shaoquan Sports Centre Gymnasium
+
   Guangzhou   26-27 December 2026	    Guangzhou Gymnasium, hall 1
+
+  Suzhou — 9–10 January 2027 — Suzhou Olympic Sports Centre Gymnasium
 
   Xiamen	     16-17 January 2027	          Phoenix Gymnasium, Xiamen Olympic Centre
 
 
-  Shenzhen     30–31 January 2027              Shenzhen Universiade Center Gymnasium
+  **Dates to be confirmed:** Shenzhen — 30–31 January 2027 — Shenzhen Universiade Center Gymnasium. Awaiting official confirmation of the dates.
 
 
   These dates come from permit filings with Chinese provincial authorities and announcements relayed through official channels. Ticketing and pricing are announced city by city, often late.
@@ -82,6 +91,8 @@ Donc non, rien n'est annoncé. Mais non, ce n'est pas fini non plus.
 
 Et le jour où ça tombe, on sera probablement les premières à hurler.
 
+[Voir les prochaines dates dans le calendrier EuroJackys](https://eurojackys.com/fr/calendrier/).
+
 Les dates confirmées
 
 **Phase 1** — Asie (2025) Lancement les 3 et 4 octobre 2025 à Bangkok, puis Macao, Jakarta, Kuala Lumpur, Manille et Tokyo.
@@ -98,10 +109,13 @@ Hangzhou	14-15 novembre 2026	            Hangzhou Olympic Sports Centre
 
 Chongqing        28–29 novembre 2026               Huaxi Bio · Runbaiyan ECM Center   
 Ningbo	         5-6 décembre 2026	            Ningbo Olympic Sports Centre
+Chengdu — 11 décembre 2026 (concert maintenu) ; 12 décembre 2026 (annulé) — Wuliangye Sports Centre Gymnasium
+Hefei — 19–20 décembre 2026 — Hefei Shaoquan Sports Centre Gymnasium
 Canton	        26-27 décembre 2026	            Guangzhou Gymnasium, hall 1
+Suzhou — 9–10 janvier 2027 — Suzhou Olympic Sports Centre Gymnasium
 Xiamen            16-17 janvier 2027	                   Phoenix Gymnasium, Xiamen Olympic  
 
-Shenzen           30-31 janvier 2027                     Shenzhen Universiade Center Gymnasium
+**Dates à confirmer :** Shenzhen — 30–31 janvier 2027 — Shenzhen Universiade Center Gymnasium. En attente d’une annonce officielle pour ces dates.
 
 
 
