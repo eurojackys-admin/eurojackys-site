@@ -224,6 +224,7 @@
 
 <header>
   <a href="/" class="brand"><img class="brand-logo" src="/images/brand/logo-header.png" alt="">EURO<span>JACKYS</span></a>
+  <button class="menu-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
   <nav id="site-nav" aria-label="Navigation principale">
 <a href="/" data-home><span data-lang="fr">Accueil</span><span data-lang="en">Home</span></a>
 <a href="/fr/articles/" data-navpage="articles"><span data-lang="fr">Articles &amp; Guides</span><span data-lang="en">Articles &amp; Guides</span></a>
@@ -232,7 +233,6 @@
 <a href="/fr/fun/" data-navpage="fun">Fun Zone</a>
 <a href="/fr/a-propos/" data-navpage="about"><span data-lang="fr">À propos</span><span data-lang="en">About</span></a>
 </nav>
-  <button class="menu-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
   <div class="lang-toggle">
     <button id="btn-fr" class="active" onclick="setLang('fr')">FR</button>
     <button id="btn-en" onclick="setLang('en')">EN</button>
@@ -329,6 +329,7 @@
 function setLang(lang){
   lang = lang === 'en' ? 'en' : 'fr';
   document.documentElement.lang = lang;
+  document.getElementById('site-nav').setAttribute('aria-label', lang === 'fr' ? 'Navigation principale' : 'Main navigation');
   document.body.classList.toggle('lang-en', lang === 'en');
   document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
   document.getElementById('btn-en').classList.toggle('active', lang === 'en');
@@ -352,9 +353,16 @@ function setLang(lang){
   try { saved = localStorage.getItem('ej-lang'); } catch(e){}
   const requested = new URLSearchParams(location.search).get('lang');
   setLang(requested === 'en' || (requested !== 'fr' && saved === 'en') ? 'en' : 'fr');
-  const legacy = {calendar:'calendar',projects:'projects',gallery:'gallery',map:'community',join:'community',about:'about',recaps:'articles'};
-  const key = legacy[location.hash.slice(1)];
-  if(key) { const a = document.querySelector('[data-navpage="'+key+'"]'); if(a) location.replace(a.href); }
+  const legacy = {
+    calendar:['/fr/calendrier/','/en/calendar/'], projects:['/fr/projets/','/en/projects/'],
+    gallery:['/fr/galerie/','/en/gallery/'], map:['/fr/communaute/','/en/community/'],
+    join:['/fr/communaute/','/en/community/'], about:['/fr/a-propos/','/en/about/'],
+    recaps:['/fr/articles/','/en/articles/']
+  };
+  const hash = location.hash.slice(1);
+  if (Object.prototype.hasOwnProperty.call(legacy, hash)) {
+    location.replace(legacy[hash][document.documentElement.lang === 'en' ? 1 : 0]);
+  }
 })();
 
 </script>
