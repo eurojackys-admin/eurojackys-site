@@ -83,6 +83,32 @@ def menus(page, host):
     print(f"{pages_seen} vues FR/EN, {len(WIDTHS)} largeurs, navigation, bascule et Échap vérifiés.")
 
 
+def weekly_recap(page, host):
+    for width in (390, 1440):
+        page.set_viewport_size({"width": width, "height": 850})
+        go(page, host + "/?lang=fr")
+        for lang in ("fr", "en"):
+            if lang == "en":
+                page.locator("#btn-en").click()
+            section = page.locator(f'#weekly-recap [data-lang="{lang}"]')
+            if not section.count():
+                return  # No edition saved yet.
+            expect(section).to_be_visible()
+            expect(section.get_by_text("JACKSONLAND RECAP.", exact=True)).to_be_visible()
+            no_overflow(page, (width, lang, "recap home"))
+        page.locator('#weekly-recap [data-lang="en"] a.btn').click()
+        expect(page.locator('html')).to_have_attribute("lang", "en")
+        expect(page.locator(".recap-story")).not_to_have_count(0)
+        no_overflow(page, (width, "en", "recap issue"))
+        page.locator('.lang-switch').get_by_role("link", name="FR").click()
+        expect(page.locator('html')).to_have_attribute("lang", "fr")
+        no_overflow(page, (width, "fr", "recap issue"))
+        page.locator('.recap-edition .postnav a').click()
+        expect(page).to_have_url(host + "/fr/weekly-recap/")
+        expect(page.locator(".recap-archive .item")).not_to_have_count(0)
+    print("Weekly Recap : carte d’accueil, édition FR/EN et archives vérifiées.")
+
+
 def workflows(page, host):
     page.set_viewport_size({"width": 390, "height": 850})
     go(page, host + "/fr/articles/?category=news")
@@ -139,6 +165,7 @@ if __name__ == "__main__":
                        route.request.url.startswith(host + "/") else route.abort())
             menus(page, host)
             workflows(page, host)
+            weekly_recap(page, host)
             browser.close()
     finally:
         if server:

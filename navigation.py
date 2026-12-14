@@ -1,6 +1,7 @@
 """One catalog for the two site menus. Only live destinations are rendered."""
 from html import escape
 from urllib.parse import urlsplit
+from weekly_recap import ROUTES as RECAP_ROUTES
 
 MUSIC_ROUTES = {"fr": "/fr/musique/", "en": "/en/music/"}
 SPOTIFY_ARTIST = "https://open.spotify.com/artist/1kfWoWgCugPkyxQP8lkRlY"
@@ -17,7 +18,7 @@ GROUPS = (
     ("Actualités", "News", (
         ("Tous les articles", "All articles", "articles"),
         ("Flash News", "Flash News", "category:news"),
-        ("Weekly Recap", "Weekly Recap", "category:recaps"),
+        ("Weekly Recap", "Weekly Recap", "weekly-recap"),
     )),
     ("Concerts & Événements", "Concerts & Events", (
         ("Calendrier", "Calendar", "calendar"),
@@ -60,6 +61,8 @@ class Navigation:
         listing = "/%s/articles/" % lang
         if key == "articles":
             return listing
+        if key == "weekly-recap":
+            return RECAP_ROUTES[lang] if "recaps" in self.categories else None
         if key.startswith("category:"):
             category = key.split(":", 1)[1]
             return listing + "?category=" + category if category in self.categories else None

@@ -104,3 +104,35 @@ html[lang="en"] .ej-nav-list[data-menu-lang="en"]{display:flex}
   .ej-nav-group summary,.ej-nav-home{padding-inline:8px;justify-content:space-between}
   .ej-nav-group ul{position:static;width:auto;min-width:0;max-width:none;margin:0 0 8px;box-shadow:none}
 }
+
+/* Weekly Recap: native, bilingual and readable without a social embed. */
+.recap-intro{padding:clamp(26px,5vw,59px) 0;border-bottom:1px solid var(--line);margin-bottom:clamp(12px,3vw,32px)}
+.recap-intro h1,.recap-home-copy h2{color:var(--gold-soft)}
+.recap-intro .lead{max-width:64ch}
+.recap-period{color:var(--gold-soft);font-weight:700;letter-spacing:.04em;margin:8px 0 14px}
+.recap-edition .recap-story{padding:clamp(20px,4vw,44px) 0;border-bottom:1px solid var(--line);display:grid;align-items:center;gap:clamp(16px,4vw,44px);margin:0}
+.recap-story-copy{min-width:0}
+.recap-story h2{font-size:clamp(23px,3.15vw,35px);line-height:1.12;margin:5px 0 14px;letter-spacing:0}
+.recap-story p{margin:0 0 12px;color:var(--ink);line-height:1.65}
+.recap-story-copy a{color:var(--gold-soft);text-decoration:underline;text-underline-offset:.18em;overflow-wrap:anywhere}
+.recap-number{color:var(--gold-soft);font-size:.83rem;letter-spacing:.14em}
+.recap-media{display:grid;justify-items:center;align-items:center;gap:12px;min-width:0}
+.recap-media figure{margin:0;min-width:0}
+.recap-media img{width:auto;height:auto;max-width:100%;max-height:375px;border:1px solid var(--line);border-radius:4px;object-fit:contain}
+.recap-home{margin:0 auto;max-width:1180px}
+.recap-home-card{padding:clamp(20px,4.5vw,46px);border:1px solid var(--line);background:var(--bg-soft);border-radius:var(--radius)}
+.recap-home-cover{width:100%;height:auto;border-radius:4px;max-height:275px;object-fit:cover}
+.recap-home-copy h2{font-size:clamp(29px,4.6vw,55px);margin:.22em 0;line-height:1.08}
+.recap-home-copy p:not(.recap-period){color:var(--ink)}
+.recap-home-archive{display:inline-block;color:var(--gold-soft);margin:12px 4px 0 10px}
+.recap-home-cover{margin-top:20px}
+@media(min-width:700px){
+  .recap-edition .recap-with-photos:not(.recap-multi-photo){grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  .recap-edition .recap-with-photos:nth-of-type(even):not(.recap-multi-photo){grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+  .recap-with-photos:nth-of-type(even):not(.recap-multi-photo) .recap-media{grid-row:1;grid-column:1}
+  .recap-with-photos:nth-of-type(even):not(.recap-multi-photo) .recap-story-copy{grid-row:1;grid-column:2}
+  .recap-multi-photo .recap-media{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);justify-items:start}
+  .recap-home-with-cover{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center}
+  html:not([lang="en"]) .recap-home-with-cover[data-lang="fr"],html[lang="en"] .recap-home-with-cover[data-lang="en"]{display:grid}
+  .recap-home-cover{margin-top:0}
+}
