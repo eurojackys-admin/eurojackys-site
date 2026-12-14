@@ -2,14 +2,45 @@
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.getElementById('site-nav');
   if (toggle && nav) {
-    const close = () => { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); };
+    const groups = [...nav.querySelectorAll('.ej-nav-group')];
+    const breakpoint = window.matchMedia('(max-width: 1050px)');
+    const closeGroups = except => groups.forEach(group => { if (group !== except) group.open = false; });
+    const close = () => {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      closeGroups();
+    };
+    toggle.closest('header').classList.add('ej-menu-ready');
     toggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(open));
+      if (nav.classList.contains('open')) close();
+      else { nav.classList.add('open'); toggle.setAttribute('aria-expanded', 'true'); }
     });
-    nav.addEventListener('click', event => { if (event.target.closest('a')) close(); });
-    document.addEventListener('keydown', event => { if (event.key === 'Escape' && nav.classList.contains('open')) { close(); toggle.focus(); } });
-    window.matchMedia('(min-width: 1051px)').addEventListener('change', close);
+    groups.forEach(group => group.querySelector('summary').addEventListener('click', () => {
+      if (!group.open) closeGroups(group);
+    }));
+    nav.addEventListener('click', event => {
+      if (!event.target.closest('a')) return;
+      const group = event.target.closest('details');
+      if (breakpoint.matches) close();
+      else if (group) group.open = false;
+    });
+    document.addEventListener('click', event => {
+      if (!nav.contains(event.target) && !toggle.contains(event.target)) close();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      const focused = event.target.closest && event.target.closest('details[open]');
+      if (focused && nav.contains(focused)) {
+        focused.open = false;
+        focused.querySelector('summary').focus();
+      } else if (nav.classList.contains('open')) {
+        close();
+        toggle.focus();
+      } else {
+        closeGroups();
+      }
+    });
+    breakpoint.addEventListener('change', close);
   }
   const lang = document.documentElement.lang === 'en' ? 'en' : 'fr';
   try { localStorage.setItem('ej-lang', lang); } catch (_) {}
@@ -20,7 +51,16 @@
   const count = document.getElementById('result-count');
   const empty = document.getElementById('no-results');
   const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const otherLanguage = document.querySelector('.lang-switch a:not(.active)');
   const filter = () => {
+    if (otherLanguage) {
+      const other = new URL(otherLanguage.href);
+      for (const [key, value] of [['category', category.value], ['q', query.value.trim()]]) {
+        if (value) other.searchParams.set(key, value);
+        else other.searchParams.delete(key);
+      }
+      otherLanguage.href = other.href;
+    }
     const words = normalize(query.value).trim().split(/\s+/).filter(Boolean);
     let visible = 0;
     cards.forEach(card => {

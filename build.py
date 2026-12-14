@@ -24,6 +24,7 @@ import html
 import json
 import sys
 from community_map import render_community_map
+from navigation import MUSIC_ROUTES, SPOTIFY_ARTIST, Navigation
 from datetime import date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -310,15 +311,11 @@ PORTAL_ROUTES = {
 }
 CATEGORIES = {
     "news": {"fr": "Actualités", "en": "News"},
+    "recaps": {"fr": "Weekly Recap", "en": "Weekly Recap"},
     "analysis": {"fr": "Analyses", "en": "Analysis"},
     "guides": {"fr": "Guides", "en": "Guides"},
     "archives": {"fr": "Archives", "en": "Archives"},
 }
-NAV = {
-    "fr": [("/", "Accueil"), ("/fr/articles/", "Articles & Guides"), ("/fr/calendrier/", "Calendrier"), ("/fr/projets/", "Projets"), ("/fr/fun/", "Fun Zone"), ("/fr/a-propos/", "\u00c0 propos")],
-    "en": [("/", "Home"), ("/en/articles/", "Articles & Guides"), ("/en/calendar/", "Calendar"), ("/en/projects/", "Projects"), ("/en/fun/", "Fun Zone"), ("/en/about/", "About")],
-}
-
 FOOTER_TAGLINE = {
     "fr": "EuroJackys est une fanbase ind\u00e9pendante, g\u00e9r\u00e9e par des fans. Nous ne sommes affili\u00e9s ni \u00e0 Jackson Wang, ni \u00e0 Team Wang, ni \u00e0 aucun de leurs partenaires.",
     "en": "EuroJackys is an independent, fan-run fanbase. We are not affiliated with Jackson Wang, Team Wang, or any of their partners.",
@@ -357,17 +354,19 @@ def kofi_support_html(lang=None, about=None):
 
 
 def page_shell(lang, head_extra, active_path, body_html, alt_url):
-    nav_html = "".join(
-        '<a href="%s"%s>%s</a>' % (esca("/?lang=en" if p == "/" and lang == "en" else p), ' class="active" aria-current="page"' if p == active_path or (p.endswith('/articles/') and active_path.startswith(p)) else "", esc(label))
-        for p, label in NAV[lang])
+    nav_html = site_navigation.menu(lang, active_path)
     switch = ('<div class="lang-switch">'
               '<a href="%s"%s>FR</a><a href="%s"%s>EN</a></div>'
               % (esca(alt_url if lang == "en" else active_path),
                  ' class="active"' if lang == "fr" else "",
                  esca(alt_url if lang == "fr" else active_path),
                  ' class="active"' if lang == "en" else ""))
-    foot_nav = " \u00b7 ".join('<a href="%s">%s</a>' % (esca("/?lang=en" if p == "/" and lang == "en" else p), esc(label))
-                               for p, label in NAV[lang])
+    about = "/fr/a-propos/" if lang == "fr" else "/en/about/"
+    foot_nav = " · ".join('<a href="%s">%s</a>' % (esca(url), esc(label)) for url, label in (
+        ("/?lang=" + lang, "Accueil" if lang == "fr" else "Home"),
+        ("/%s/articles/" % lang, "Articles & Guides"),
+        (about, "À propos" if lang == "fr" else "About"),
+    ))
     return """<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -386,7 +385,7 @@ def page_shell(lang, head_extra, active_path, body_html, alt_url):
 <header>
   <a href="{home_href}" class="brand"><img class="brand-logo" src="/images/brand/logo-header.png" alt="">EURO<span>JACKYS</span></a>
   <button class="menu-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
-  <nav id="site-nav" aria-label="{nav_label}">{nav}</nav>
+  <nav id="site-nav" class="ej-nav" aria-label="{nav_label}">{nav}</nav>
   {switch}
 </header>
 <main id="content">
@@ -579,7 +578,7 @@ def gen_article_pages(articles):
                  back=esc(back), about_href=about_href, about_label=esc(about_label))
 
             write_page("/%s/articles/%s/index.html" % (lang, art["slug"]),
-                       page_shell(lang, head, listing, body_html,
+                       page_shell(lang, head, "/%s/articles/%s/" % (lang, art["slug"]), body_html,
                                   alt_url=("/en/articles/%s/" % art["slug"]) if lang == "fr"
                                   else ("/fr/articles/%s/" % art["slug"])))
 
@@ -663,7 +662,7 @@ def gen_sitemap(articles):
         (SITE + "/fr/inscription/", TODAY, "0.6"),
         (SITE + "/en/signup/", TODAY, "0.6"),
     ]
-    for routes in PORTAL_ROUTES.values():
+    for routes in list(PORTAL_ROUTES.values()) + [MUSIC_ROUTES]:
         for path in routes.values():
             entries.append((SITE + path, TODAY, "0.7"))
     entries.append((SITE + "/quizz/", TODAY, "0.6"))
@@ -913,6 +912,7 @@ def build_index(articles):
     idx_path = os.path.join(ROOT, "index.html")
     with open(idx_path, "r", encoding="utf-8") as f:
         content = f.read()
+    content = site_navigation.replace(content, ("fr", "en"), "/")
     keys = ["about", "calendar", "projects", "gallery", "map", "join"]
     for key in keys:
         with open(os.path.join(ROOT, "templates", key + ".html"), encoding="utf-8") as f:
@@ -978,7 +978,12 @@ def build_index(articles):
                      f=bi(p.get("freq_fr", ""), p.get("freq_en", "")),
                      dfr=esc(p.get("desc_fr", "")),
                      den=esc(p.get("desc_en") or p.get("desc_fr", ""))))
-        if link:
+        if p["_file"] == "throwback-friday.yml":
+            title = bi("Voir sur Instagram", "View on Instagram")
+            more = ('<a class="ext-link" href="%s" target="_blank" rel="noopener">%s</a>'
+                    % (esca(link), title)) if link else ""
+            cards.append('<div class="project-card" id="throwback-friday">%s%s</div>' % (inner, more))
+        elif link:
             cards.append('<a class="project-card" href="%s" target="_blank" rel="noopener" '
                          'style="text-decoration:none;display:block;">%s</a>' % (esca(link), inner))
         else:
@@ -1052,6 +1057,11 @@ def gen_portal_pages(sections):
             title = names[key][0 if lang == "fr" else 1]
             if key == "community":
                 body = sections["map"] + sections["join"]
+                label = "Réseaux sociaux et contact" if lang == "fr" else "Socials and contact"
+                contact = ("Une question ? Écris-nous en message privé sur Instagram." if lang == "fr"
+                           else "Questions? Send us a direct message on Instagram.")
+                body += ('<div id="contact" class="fun-feature"><h2>%s</h2><p>%s</p>'
+                         '<div class="section-links">%s</div></div>') % (esc(label), esc(contact), social_links_html())
             elif key == "fun":
                 label = "Quel Jacky es-tu ?" if lang == "fr" else "What kind of Jacky are you?"
                 detail = "Sept questions pour découvrir ton profil de fan. Sois honnête, on ne juge pas (si)." if lang == "fr" else "Seven questions to discover your fan profile. Be honest, no judgment (yes there is)."
@@ -1060,11 +1070,12 @@ def gen_portal_pages(sections):
                         '<a class="btn" href="/quizz/?lang=%s">%s</a></div>' % (label, detail, lang, action))
                 # Link playful recurring formats using their existing CMS links, never guessed URLs.
                 for project in sorted(load_folder("content/projects"), key=by_order):
-                    if any(word in project.get("title", "").lower() for word in ("jackyroscope", "star of")):
+                    if project["_file"] == "jackyroscope.yml" or "star of" in project.get("title", "").lower():
                         link = fix_url(project.get("link", ""))
                         desc = project.get("desc_fr" if lang == "fr" else "desc_en") or project.get("desc_fr", "")
-                        body += '<div class="fun-feature"><h2>%s</h2><p>%s</p>%s</div>' % (
-                            esc(project.get("title", "")), esc(desc),
+                        anchor = ' id="jackyroscope"' if project["_file"] == "jackyroscope.yml" else ""
+                        body += '<div class="fun-feature"%s><h2>%s</h2><p>%s</p>%s</div>' % (
+                            anchor, esc(project.get("title", "")), esc(desc),
                             ('<a class="ext-link" href="%s" target="_blank" rel="noopener">%s</a>' % (esca(link), "Voir sur les réseaux →" if lang == "fr" else "View on socials →")) if link else "")
             else:
                 body = sections[key]
@@ -1075,6 +1086,12 @@ def gen_portal_pages(sections):
                 # Make full-resolution images accessible with native keyboard-friendly links.
                 body = re.sub(r'<div class="gallery-tile"([^>]*data-gimg="([^"]+)"[^>]*)>(.*?)</div>',
                               lambda m: '<a class="gallery-tile" href="%s" target="_blank" rel="noopener"%s>%s</a>' % (m.group(2), m.group(1), m.group(3)), body, flags=re.S)
+                label = "Vidéos" if lang == "fr" else "Videos"
+                channel = next(url for name, url in SOCIALS if name == "YouTube")
+                action = "EuroJackys sur YouTube" if lang == "fr" else "EuroJackys on YouTube"
+                body += ('<div id="videos" class="fun-feature"><h2>%s</h2>'
+                         '<a class="ext-link" href="%s" target="_blank" rel="noopener">%s</a></div>') % (
+                             esc(label), esca(channel), esc(action))
             head = head_block(lang, title + " | EuroJackys", title + " — EuroJackys, Jackson Wang.",
                               SITE + routes[lang], SITE + routes["fr"], SITE + routes["en"])
             if key == "community":
@@ -1084,29 +1101,62 @@ def gen_portal_pages(sections):
             write_page(routes[lang] + "index.html", page_shell(lang, head, routes[lang], body, routes["en" if lang == "fr" else "fr"]))
 
 
+def gen_music_pages(articles):
+    """A small first edition, with existing articles and no embedded players."""
+    related = {
+        "mirrors-sept-ans-apres-les-huit-reflets-de-jackson-wang",
+        "papillon-f-te-ses-9-ans-retour-sur-le-premier-single-solo-de-jackson-wang",
+        "thank-you-que-nous-disent-vraiment-les-chiffres",
+    }
+    spotlight = (
+        ("MAGICMAN 2", 2025, "https://open.spotify.com/album/6grHFyWJvGNZjyLCAHPnrJ"),
+        ("MAGIC MAN", 2022, "https://open.spotify.com/album/0FFckNvS7jWWybDK2oJJ38"),
+        ("MIRRORS", 2019, "https://open.spotify.com/album/3wie3AM5Wz4ccbudJRA5GU"),
+    )
+    for lang, path in MUSIC_ROUTES.items():
+        fr = lang == "fr"
+        title = "Musique de Jackson Wang" if fr else "Jackson Wang’s music"
+        intro = ("Trois albums pour découvrir le parcours solo de Jackson Wang, et les articles d’EuroJackys pour aller plus loin."
+                 if fr else "Three albums to get to know Jackson Wang’s solo career, with EuroJackys articles to explore further.")
+        head = head_block(lang, title + " | EuroJackys", intro, SITE + path,
+                          SITE + MUSIC_ROUTES["fr"], SITE + MUSIC_ROUTES["en"])
+        body = '<div class="eyebrow">EuroJackys</div><h1>%s</h1><p class="lead">%s</p>' % (esc(title), esc(intro))
+        body += '<div class="article-body"><h2>%s</h2><ul>' % ("Discographie : trois albums" if fr else "Discography: three albums")
+        for album, year, url in spotlight:
+            action = "Spotify"
+            body += '<li><strong>%s</strong> (%s) · <a href="%s">%s</a></li>' % (esc(album), year, esca(url), esc(action))
+        body += '</ul><p><a href="%s">%s</a></p></div>' % (
+            esca(SPOTIFY_ARTIST), "Retrouver Jackson Wang sur Spotify" if fr else "Find Jackson Wang on Spotify")
+        rows = "".join(archive_card(art, lang) for art in articles if art["slug"] in related)
+        if rows:
+            body += '<h2>%s</h2><div class="article-listing">%s</div>' % ("À lire" if fr else "Further reading", rows)
+        write_page(path + "index.html", page_shell(lang, head, path, body,
+                   MUSIC_ROUTES["en" if fr else "fr"]))
+
+
+def update_about_navigation():
+    for lang, path in (("fr", "/fr/a-propos/"), ("en", "/en/about/")):
+        with open(os.path.join(ROOT, path.lstrip("/"), "index.html"), encoding="utf-8") as page:
+            source = page.read()
+        write_page(path + "index.html", site_navigation.replace(source, (lang,), path))
+
+
 def main():
+    global site_navigation
     articles = load_articles()
+    projects = {p["_file"][:-4] for p in load_folder("content/projects") if p["_file"].endswith(".yml")}
+    site_navigation = Navigation(articles, PORTAL_ROUTES, projects)
     print("[build] %d article(s) found" % len(articles))
     gen_article_pages(articles)
     gen_listing_pages(articles)
     gen_signup_pages()
     gen_thanks_pages()
+    gen_music_pages(articles)
     gen_sitemap(articles)
     build_index(articles)
+    update_about_navigation()
     print("[build] done.")
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except Exception as e:
-        # Never break the deploy: log and exit cleanly, the committed
-        # fallback content will be published instead.
-        import traceback
-        traceback.print_exc()
-        print("[build] ERROR: %s (deploy continues with committed files)" % e)
-        sys.exit(0)
-
-
-
-
+    main()

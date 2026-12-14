@@ -1,0 +1,25 @@
+name: Contrôles EuroJackys
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  site-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'PyYAML==6.0.3' 'playwright==1.62.0'
+      - run: python -m playwright install --with-deps chromium
+      - run: python build.py
+      - run: python tests/navigation_smoke.py
+      - run: python tests/site_audit.py
+      - run: python tests/publication_smoke.py
+      - run: python tests/navigation_browser.py

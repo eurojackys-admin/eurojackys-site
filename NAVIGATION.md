@@ -1,0 +1,60 @@
+# Navigation EuroJackys
+
+Le menu FR/EN est centralisé dans `navigation.py`. Netlify lance toujours
+`python3 build.py` : les menus, pages et liens sont générés au même moment.
+Les URLs des articles, le calendrier, les pages historiques et la redirection
+`/articles/` ne changent pas.
+
+## Mises à jour sans double saisie
+
+- **Actualités** : utiliser les articles existants dans l’admin. La catégorie
+  « Weekly Recap » active le raccourci correspondant dès que le premier récap
+  est publié. Préparer le texte FR/EN comme pour un article et ajouter la
+  couverture existante ; l’article, le filtre et le sitemap sont mis à jour
+  par le même déploiement. Aucun lien Instagram n’est nécessaire pour le lire.
+- **Concerts et événements** : garder la collection Calendrier existante ; le
+  guide reste à son adresse historique et est modifiable comme un article.
+- **Univers Jackson / Jacky Zone** : garder les collections Article, Projets
+  et Galerie. Throwback Friday et Jackyroscope ont des points d’entrée sur
+  le site, mais leurs publications actuelles restent sur les réseaux.
+- **Musique** : première page légère, avec albums choisis, Spotify de
+  Jackson Wang et liens vers les articles. Ajouter le profil Spotify de
+  la fanbase et Stationhead seulement après validation de leurs adresses.
+  Le NFC pourra pointer vers une chanson sans dépendre d’un réseau social.
+- **Communauté** : réutiliser les projets, la carte et les liens publics.
+  Ne publier aucun lien d’invitation de groupe sans accord.
+  
+À prévoir séparément : modèle visuel pour lire les slides des recaps sur le
+site, autres formats natifs, éventuelles mises à jour planifiées. Aucun
+nouveau service, flux automatique ou compte n'est activé ici. Les brouillons
+et la validation avant mise en ligne restent le fonctionnement prévu.
+
+## Contrôles avant publication
+
+GitHub relance les tests sans publier le site sur chaque demande de fusion
+vers `main`. Pour reproduire les contrôles depuis un clone du dépôt :
+
+```sh
+python3 -m pip install 'PyYAML==6.0.3' 'playwright==1.62.0'
+python3 -m playwright install chromium
+python3 build.py
+python3 tests/navigation_smoke.py
+python3 tests/site_audit.py
+python3 tests/publication_smoke.py
+python3 tests/navigation_browser.py
+```
+
+Pour contrôler aussi un aperçu Netlify déjà construit et les sites tiers :
+
+```sh
+python3 tests/site_audit.py --preview https://URL-DE-L-APERCU --external
+python3 tests/navigation_browser.py https://URL-DE-L-APERCU
+```
+
+Le test externe distingue les 404/410 confirmées des sites qui exigent une
+connexion, limitent les robots ou sont temporairement indisponibles. La
+simulation de publication n’écrit que dans un dossier temporaire. L’admin
+en ligne pointe toujours sur `main`, même depuis un aperçu : ne pas y
+enregistrer de contenu de test. Les formulaires ne sont pas soumis par les
+tests. Un échec de construction ne doit pas servir des pages anciennes ou
+partiellement générées à la place de la nouvelle version.
