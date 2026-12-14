@@ -114,6 +114,7 @@ html[lang="en"] .ej-nav-list[data-menu-lang="en"]{display:flex}
 .recap-story-copy{min-width:0}
 .recap-story h2{font-size:clamp(23px,3.15vw,35px);line-height:1.12;margin:5px 0 14px;letter-spacing:0}
 .recap-story p{margin:0 0 12px;color:var(--ink);line-height:1.65}
+.recap-story-copy a{color:var(--gold-soft);text-decoration:underline;text-underline-offset:.18em;overflow-wrap:anywhere}
 .recap-number{color:var(--gold-soft);font-size:.83rem;letter-spacing:.14em}
 .recap-media{display:grid;justify-items:center;align-items:center;gap:12px;min-width:0}
 .recap-media figure{margin:0;min-width:0}

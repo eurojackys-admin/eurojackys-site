@@ -70,6 +70,13 @@ image sur sa propre ligne dans le corps du texte. Un même fichier image peut
 couverture sert à la carte de l’accueil et aux archives, sans se répéter
 au-dessus du texte.
 
+Dans le texte FR et EN, ajouter sous chaque actualité un lien avec le bouton
+**Lien** de l’éditeur. Donner au lien un intitulé descriptif, par exemple
+« Communiqué de l’organisateur » ou « Statement from the organiser ».
+Privilégier l’adresse directe de la publication d’origine, ou signaler
+clairement qu’elle est reproduite par un média. Sans source vérifiable,
+laisser l’actualité sans lien. Aucune ligne ni aucun champ n’est obligatoire.
+
 Une fois l’édition validée et publiée, le site met automatiquement à jour la
 carte du dernier récap en accueil, les archives FR/EN (du plus récent au
 plus ancien), le menu et le sitemap. Aucun changement de code ni lien Canva

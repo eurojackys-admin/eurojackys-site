@@ -10,6 +10,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "controle-publication-eurojackys"
+SOURCE = "https://example.org/notice"
 
 
 def main():
@@ -31,7 +32,8 @@ def main():
             "---\ncategory: recaps\ntitle: Récap précédent\ntitle_en: Previous recap\n"
             "date: 2026-12-14\n---\n## Archive\n\nAncienne édition.\n")
         article = {"category": "recaps", "title": "Récap FR contrôle", "title_en": "Recap EN check",
-                   "date": "2026-12-21", "body_en": "## News\n\nTexte témoin anglais distinct.\n\n![Alt EN](/images/uploads/test-recap.png)"}
+                   "date": "2026-12-21", "body_en": ("## News\n\nTexte témoin anglais distinct.\n\n"
+                       f"Source: [Official notice]({SOURCE})\n\n![Alt EN](/images/uploads/test-recap.png)")}
         calendar = {"order": 0, "date_display": "15.12.2026", "title_fr": "Concert témoin FR",
                     "title_en": "Concert check EN"}
         gallery = {"order": 0, "title": "Photo témoin", "subtitle_fr": "Galerie témoin FR",
@@ -49,7 +51,7 @@ def main():
                 fields_text = yaml.safe_dump(fields, allow_unicode=True, sort_keys=False)
             if key == "articles":
                 fields_text = (f"---\n{fields_text}---\n## Actualité\n\nTexte témoin français distinct.\n"
-                               "\n![Alt FR](/images/uploads/test-recap.png)\n")
+                               f"\nSource : [Avis officiel]({SOURCE})\n\n![Alt FR](/images/uploads/test-recap.png)\n")
             (draft / folder / filename).write_text(fields_text, encoding="utf-8")
         run([sys.executable, "build.py"], cwd=draft, check=True, stdout=-1)
         sitemap = (draft / "sitemap.xml").read_text()
@@ -72,6 +74,10 @@ def main():
             assert f"/{lang}/weekly-recap/" in sitemap
             assert 'src="/images/uploads/test-recap.png"' in current.read_text()
             assert f'alt="Alt {lang.upper()}"' in current.read_text()
+            source_label = "Avis officiel" if lang == "fr" else "Official notice"
+            assert f'<a href="{SOURCE}" target="_blank" rel="noopener">{source_label}</a>' in current.read_text()
+            older = base / "articles" / older_slug / "index.html"
+            assert SOURCE not in older.read_text(), lang
             home = (draft / "index.html").read_text().split("<!-- BUILD:LATEST_RECAP -->", 1)[1].split("<!-- /BUILD:LATEST_RECAP -->", 1)[0]
             assert new_href in home and old_href not in home, lang
             assert f'href="/{lang}/weekly-recap/"' in home
