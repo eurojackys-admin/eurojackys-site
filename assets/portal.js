@@ -51,7 +51,16 @@
   const count = document.getElementById('result-count');
   const empty = document.getElementById('no-results');
   const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const otherLanguage = document.querySelector('.lang-switch a:not(.active)');
   const filter = () => {
+    if (otherLanguage) {
+      const other = new URL(otherLanguage.href);
+      for (const [key, value] of [['category', category.value], ['q', query.value.trim()]]) {
+        if (value) other.searchParams.set(key, value);
+        else other.searchParams.delete(key);
+      }
+      otherLanguage.href = other.href;
+    }
     const words = normalize(query.value).trim().split(/\s+/).filter(Boolean);
     let visible = 0;
     cards.forEach(card => {
@@ -66,15 +75,6 @@
   query.value = params.get('q') || '';
   const initialCategory = params.get('category');
   if ([...category.options].some(option => option.value === initialCategory)) category.value = initialCategory;
-  if (category.value || query.value) {
-    const otherLanguage = document.querySelector('.lang-switch a:not(.active)');
-    if (otherLanguage) {
-      const other = new URL(otherLanguage.href);
-      if (category.value) other.searchParams.set('category', category.value);
-      if (query.value) other.searchParams.set('q', query.value);
-      otherLanguage.href = other.href;
-    }
-  }
   query.addEventListener('input', filter);
   category.addEventListener('change', filter);
   filter();

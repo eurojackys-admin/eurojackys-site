@@ -355,8 +355,8 @@ function setLang(lang){
   setLang(requested === 'en' || (requested !== 'fr' && saved === 'en') ? 'en' : 'fr');
   const legacy = {
     calendar:['/fr/calendrier/','/en/calendar/'], projects:['/fr/projets/','/en/projects/'],
-    gallery:['/fr/galerie/','/en/gallery/'], map:['/fr/communaute/','/en/community/'],
-    join:['/fr/communaute/','/en/community/'], about:['/fr/a-propos/','/en/about/'],
+    gallery:['/fr/galerie/','/en/gallery/'], map:['/fr/communaute/#map','/en/community/#map'],
+    join:['/fr/communaute/#join','/en/community/#join'], about:['/fr/a-propos/','/en/about/'],
     recaps:['/fr/articles/','/en/articles/']
   };
   const hash = location.hash.slice(1);

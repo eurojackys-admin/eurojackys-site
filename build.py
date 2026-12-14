@@ -1110,7 +1110,7 @@ def gen_music_pages(articles):
     }
     spotlight = (
         ("MAGICMAN 2", 2025, "https://open.spotify.com/album/6grHFyWJvGNZjyLCAHPnrJ"),
-        ("MAGIC MAN", 2022, "https://open.spotify.com/track/5bN71VfwGpb4YYUADkgukN"),
+        ("MAGIC MAN", 2022, "https://open.spotify.com/album/0FFckNvS7jWWybDK2oJJ38"),
         ("MIRRORS", 2019, "https://open.spotify.com/album/3wie3AM5Wz4ccbudJRA5GU"),
     )
     for lang, path in MUSIC_ROUTES.items():
@@ -1123,7 +1123,7 @@ def gen_music_pages(articles):
         body = '<div class="eyebrow">EuroJackys</div><h1>%s</h1><p class="lead">%s</p>' % (esc(title), esc(intro))
         body += '<div class="article-body"><h2>%s</h2><ul>' % ("Discographie : trois albums" if fr else "Discography: three albums")
         for album, year, url in spotlight:
-            action = ("Écouter un titre" if fr else "Listen to a track") if album == "MAGIC MAN" else "Spotify"
+            action = "Spotify"
             body += '<li><strong>%s</strong> (%s) · <a href="%s">%s</a></li>' % (esc(album), year, esca(url), esc(action))
         body += '</ul><p><a href="%s">%s</a></p></div>' % (
             esca(SPOTIFY_ARTIST), "Retrouver Jackson Wang sur Spotify" if fr else "Find Jackson Wang on Spotify")
@@ -1159,16 +1159,4 @@ def main():
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except Exception as e:
-        # Never break the deploy: log and exit cleanly, the committed
-        # fallback content will be published instead.
-        import traceback
-        traceback.print_exc()
-        print("[build] ERROR: %s (deploy continues with committed files)" % e)
-        sys.exit(0)
-
-
-
-
+    main()

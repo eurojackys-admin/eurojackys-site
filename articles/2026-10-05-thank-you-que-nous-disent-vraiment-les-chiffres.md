@@ -141,7 +141,10 @@ body_en: >-
 
 
   *Sources: Spotify/MyStreamCount, YouTube, Worldwide iTunes/Kworb, Apple Music City Charts, NetEase Cloud Music, Tencent Music, UK Official Charts.*
-external_link: https://youtu.be/KzM1arYmO4w?si=xqglcwOhSuvfdV0f                                                                                                                   https://eurojackys.com/en/articles/thank-you-la-lettre-de-gratitude-de-jackson-wang---ses-fans/
+
+
+  [Read also: Thank You, Jackson Wang’s letter to his fans](https://eurojackys.com/en/articles/thank-you-la-lettre-de-gratitude-de-jackson-wang---ses-fans/)
+external_link: https://youtu.be/KzM1arYmO4w?si=xqglcwOhSuvfdV0f
 ---
 Le 20 septembre, Jackson Wang sortait *Thank You*, sa première sortie depuis sa signature chez Roc Nation.
 
@@ -229,3 +232,4 @@ Pour une fanbase européenne comme la nôtre, c'est probablement la question la 
 
 *Sources : Spotify/MyStreamCount, YouTube, Worldwide iTunes/Kworb, Apple Music City Charts, NetEase Cloud Music, Tencent Music, UK Official Charts.*
 
+[À lire aussi : Thank You, la lettre de Jackson Wang à ses fans](https://eurojackys.com/fr/articles/thank-you-la-lettre-de-gratitude-de-jackson-wang---ses-fans/)

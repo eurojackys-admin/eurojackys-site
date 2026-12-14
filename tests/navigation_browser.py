@@ -1,0 +1,146 @@
+"""Browser checks locally or against a Netlify preview. Never submits forms."""
+import os
+import shlex
+import re
+import sys
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+from urllib.parse import urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+WIDTHS = (320, 390, 768, 1024, 1050, 1051, 1280, 1440)
+MUSIC = {"fr": ("Musique", "/fr/musique/"), "en": ("Music", "/en/music/")}
+PAGES = (("/", "/"), ("/fr/articles/", "/en/articles/"),
+         ("/fr/calendrier/", "/en/calendar/"), ("/fr/projets/", "/en/projects/"),
+         ("/fr/galerie/", "/en/gallery/"), ("/fr/communaute/", "/en/community/"),
+         ("/fr/a-propos/", "/en/about/"), ("/fr/fun/", "/en/fun/"),
+         ("/fr/inscription/", "/en/signup/"), ("/fr/musique/", "/en/music/"))
+
+
+class QuietHTTP(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def no_overflow(page, context):
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), context
+
+
+def go(page, url):
+    response = page.goto(url, wait_until="domcontentloaded")
+    assert response and response.ok, url
+    page.evaluate("document.fonts.ready")
+
+
+def menus(page, host):
+    pages_seen = 0
+    for width in WIDTHS:
+        page.set_viewport_size({"width": width, "height": 850})
+        for paths in PAGES:
+            for i, lang in enumerate(("fr", "en")):
+                path = paths[i]
+                go(page, host + path + ("?lang=" + lang if path == "/" else ""))
+                expect(page.locator("html")).to_have_attribute("lang", lang)
+                toggle = page.locator(".menu-toggle")
+                if width <= 1050:
+                    expect(toggle).to_be_visible()
+                    toggle.click()
+                    expect(toggle).to_have_attribute("aria-expanded", "true")
+                else:
+                    expect(toggle).to_be_hidden()
+                nav = page.locator(f'#site-nav [data-menu-lang="{lang}"]')
+                expect(nav.locator("summary:visible")).to_have_count(6)
+                expect(nav.locator(".ej-nav-home")).to_be_visible()
+                no_overflow(page, (width, lang, path, "menu"))
+                summary = nav.get_by_text(MUSIC[lang][0], exact=True).first
+                summary.click()
+                link = nav.locator(f'a[href="{MUSIC[lang][1]}"]')
+                expect(link).to_be_visible()
+                no_overflow(page, (width, lang, path, "submenu"))
+                rect = link.bounding_box()
+                assert rect and rect["x"] >= -1 and rect["x"] + rect["width"] <= width + 1, (width, lang, path, rect)
+                summary.press("Escape")
+                expect(link).to_be_hidden()
+                if width <= 1050:
+                    summary.press("Escape")
+                    expect(toggle).to_have_attribute("aria-expanded", "false")
+                pages_seen += 1
+        go(page, host + "/?lang=fr")
+        page.locator("#btn-en").click()
+        expect(page.locator("html")).to_have_attribute("lang", "en")
+        if width <= 1050:
+            page.locator(".menu-toggle").click()
+        page.locator('[data-menu-lang="en"] summary').filter(has_text="Music").click()
+        page.locator('#site-nav a[href="/en/music/"]').last.click()
+        expect(page).to_have_url(host + "/en/music/")
+        page.locator('.lang-switch').get_by_role("link", name="FR").click()
+        expect(page).to_have_url(host + "/fr/musique/")
+        print(f"Largeur {width} px : FR et EN OK.", flush=True)
+    print(f"{pages_seen} vues FR/EN, {len(WIDTHS)} largeurs, navigation, bascule et Échap vérifiés.")
+
+
+def workflows(page, host):
+    page.set_viewport_size({"width": 390, "height": 850})
+    go(page, host + "/fr/articles/?category=news")
+    cards = page.locator(".article-listing .item:visible")
+    assert cards.count() > 0
+    assert all(c.get_attribute("data-category") == "news" for c in cards.all())
+    page.locator("#article-search").fill("Thank You")
+    assert cards.count() > 0
+    page.locator('.lang-switch').get_by_role("link", name="EN").click()
+    expect(page.locator("#article-search")).to_have_value("Thank You")
+    expect(page.locator("#article-category")).to_have_value("news")
+    cards.first.click()
+    expect(page.locator("main h1")).to_contain_text(re.compile("Thank You", re.I))
+    page.locator('.lang-switch').get_by_role("link", name="FR").click()
+    assert urlsplit(page.url).path.startswith("/fr/articles/")
+    for fragment in ("map", "join"):
+        for lang, path in (("fr", "/fr/communaute/"), ("en", "/en/community/")):
+            page.goto(host + f"/?lang={lang}#{fragment}")
+            expect(page).to_have_url(host + path + "#" + fragment)
+            expect(page.locator("#" + fragment)).to_be_visible()
+    for path, target in (("/fr/inscription/", "/fr/merci/"), ("/en/signup/", "/en/thanks/")):
+        go(page, host + path)
+        expect(page.locator(f'form[action="{target}"]')).to_be_visible()
+        go(page, host + target)
+        expect(page.locator("main h1")).to_be_visible()
+    go(page, host + "/quizz/")
+    page.locator("#btn-start").click()
+    for i in range(page.evaluate("questions.length")):
+        choice = page.locator(".answer-btn").first
+        question = choice.inner_text()
+        choice.click()
+        if i < page.evaluate("questions.length") - 1:
+            expect(choice).not_to_have_text(question)
+    expect(page.locator("#result-title")).to_contain_text("Jacky")
+    print("Articles et filtres FR/EN, anciennes ancres, formulaires sans envoi et parcours quiz vérifiés.")
+
+
+if __name__ == "__main__":
+    host = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else None
+    server = None
+    if host is None:
+        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHTTP, directory=ROOT))
+        Thread(target=server.serve_forever, daemon=True).start()
+        host = f"http://127.0.0.1:{server.server_port}"
+    try:
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(executable_path=os.getenv("CHROMIUM_EXECUTABLE"),
+                                                  args=["--no-sandbox", "--disable-dev-shm-usage"] +
+                                                  shlex.split(os.getenv("CHROMIUM_ARGS", "")))
+            page = browser.new_page()
+            page.set_default_timeout(10000)
+            # Keep tests independent of social widgets and metrics providers.
+            page.route("**/*", lambda route: route.continue_() if
+                       route.request.url.startswith(host + "/") else route.abort())
+            menus(page, host)
+            workflows(page, host)
+            browser.close()
+    finally:
+        if server:
+            server.shutdown()
+            server.server_close()

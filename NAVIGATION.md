@@ -28,3 +28,33 @@ Les URLs des articles, le calendrier, les pages historiques et la redirection
 site, autres formats natifs, éventuelles mises à jour planifiées. Aucun
 nouveau service, flux automatique ou compte n'est activé ici. Les brouillons
 et la validation avant mise en ligne restent le fonctionnement prévu.
+
+## Contrôles avant publication
+
+GitHub relance les tests sans publier le site sur chaque demande de fusion
+vers `main`. Pour reproduire les contrôles depuis un clone du dépôt :
+
+```sh
+python3 -m pip install 'PyYAML==6.0.3' 'playwright==1.58.2'
+python3 -m playwright install chromium
+python3 build.py
+python3 tests/navigation_smoke.py
+python3 tests/site_audit.py
+python3 tests/publication_smoke.py
+python3 tests/navigation_browser.py
+```
+
+Pour contrôler aussi un aperçu Netlify déjà construit et les sites tiers :
+
+```sh
+python3 tests/site_audit.py --preview https://URL-DE-L-APERCU --external
+python3 tests/navigation_browser.py https://URL-DE-L-APERCU
+```
+
+Le test externe distingue les 404/410 confirmées des sites qui exigent une
+connexion, limitent les robots ou sont temporairement indisponibles. La
+simulation de publication n’écrit que dans un dossier temporaire. L’admin
+en ligne pointe toujours sur `main`, même depuis un aperçu : ne pas y
+enregistrer de contenu de test. Les formulaires ne sont pas soumis par les
+tests. Un échec de construction ne doit pas servir des pages anciennes ou
+partiellement générées à la place de la nouvelle version.
