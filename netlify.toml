@@ -4,3 +4,8 @@
 [build]
   command = "python3 build.py"
   publish = "."
+
+[[redirects]]
+  from = "/articles/"
+  to = "/fr/articles/"
+  status = 301
