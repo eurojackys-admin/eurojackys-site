@@ -26,6 +26,7 @@ import sys
 from community_map import render_community_map
 from navigation import MUSIC_ROUTES, SPOTIFY_ARTIST, Navigation
 from datetime import date
+import weekly_recap
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://eurojackys.com"
@@ -505,8 +506,12 @@ def gen_article_pages(articles):
             body_md = art["body_fr"] if lang == "fr" else art["body_en"]
             url = art["url_fr"] if lang == "fr" else art["url_en"]
             date_disp = date_fr(art["iso"]) if lang == "fr" else date_en(art["iso"])
+            is_recap = art["category"] == "recaps"
             listing = "/%s/articles/" % lang
             listing_label = "Articles & R\u00e9caps" if lang == "fr" else "Articles & Recaps"
+            if is_recap:
+                listing, listing_label = weekly_recap.ROUTES[lang], "Weekly Recap"
+                date_disp = weekly_recap.period(art["iso"], lang, {"fr": date_fr, "en": date_en})
             home_label = "Accueil" if lang == "fr" else "Home"
             cover_abs = abs_url(art["cover"]) if art["cover"] else ""
 
@@ -546,7 +551,7 @@ def gen_article_pages(articles):
             )
 
             cover_html = ('<img class="cover" src="%s" alt="%s">'
-                          % (esca(art["cover"]), esca(title))) if art["cover"] else ""
+                          % (esca(art["cover"]), esca(title))) if art["cover"] and not is_recap else ""
             ext_html = ""
             if art["external"] and "\u25b6" not in body_md:
                 label = ("Voir la publication d'origine" if lang == "fr"
@@ -577,6 +582,21 @@ def gen_article_pages(articles):
                  body=md_to_html(body_md, art["external"]), ext=ext_html,
                  back=esc(back), about_href=about_href, about_label=esc(about_label))
 
+            if is_recap:
+                back = "← Archives du Weekly Recap" if lang == "fr" else "← Weekly Recap archive"
+                stories = weekly_recap.story_html(
+                    body_md, lambda md: md_to_html(md, art["external"]), md_inline)
+                visible_title = title.split(" | ", 1)[0]
+                body_html = (
+                    '<article class="recap-edition"><div class="breadcrumb">'
+                    f'<a href="/?lang={lang}">{home_label}</a> → '
+                    f'<a href="{listing}">{listing_label}</a></div>'
+                    '<div class="recap-intro"><div class="eyebrow">EUROJACKYS • WEEKLY RECAP</div>'
+                    f'<h1>{esc(visible_title)}</h1><p class="recap-period">{esc(date_disp)}</p>'
+                    f'<p class="lead">{esc(summary)}</p></div>{stories}{ext_html}'
+                    f'<div class="postnav"><a href="{listing}">{esc(back)}</a></div></article>'
+                )
+
             write_page("/%s/articles/%s/index.html" % (lang, art["slug"]),
                        page_shell(lang, head, "/%s/articles/%s/" % (lang, art["slug"]), body_html,
                                   alt_url=("/en/articles/%s/" % art["slug"]) if lang == "fr"
@@ -586,7 +606,9 @@ def gen_article_pages(articles):
 def archive_card(art, lang):
     title, summary = art["title_" + lang], art["summary_" + lang]
     image = ('<img class="article-thumb" src="%s" alt="" loading="lazy">' % esca(art["cover"])) if art["cover"] else ""
-    date_label = date_fr(art["iso"]) if lang == "fr" else date_en(art["iso"])
+    date_label = (weekly_recap.period(art["iso"], lang, {"fr": date_fr, "en": date_en})
+                  if art["category"] == "recaps"
+                  else (date_fr(art["iso"]) if lang == "fr" else date_en(art["iso"])))
     return ('<a class="item" href="/%s/articles/%s/" data-category="%s">%s'
             '<div class="category">%s</div><div class="t">%s</div>'
             '<div class="s">%s</div><div class="d">%s</div></a>' %
@@ -652,6 +674,56 @@ def gen_listing_pages(articles):
                               alt_url="/en/articles/" if lang == "fr" else "/fr/articles/"))
 
 
+def gen_recap_archives(articles):
+    recaps = weekly_recap.editions(articles)
+    if not recaps:
+        return
+    for lang, path in weekly_recap.ROUTES.items():
+        fr = lang == "fr"
+        home = "Accueil" if fr else "Home"
+        label = "Archives du Weekly Recap" if fr else "Weekly Recap archive"
+        desc = ("Les actualités de Jackson Wang, récapitulées chaque semaine par EuroJackys."
+                if fr else "Jackson Wang’s news, recapped every week by EuroJackys.")
+        url = SITE + path
+        head = head_block(lang, label + " | EuroJackys", desc, url,
+                          SITE + weekly_recap.ROUTES["fr"], SITE + weekly_recap.ROUTES["en"],
+                          jsonld={"@context": "https://schema.org", "@type": "CollectionPage",
+                                  "name": label, "url": url, "inLanguage": lang})
+        body = (f'<div class="breadcrumb"><a href="/?lang={lang}">{home}</a></div>'
+                '<div class="eyebrow">EUROJACKYS</div>'
+                f'<h1>{label}</h1><p class="lead">{desc}</p>'
+                '<div class="article-listing recap-archive">'
+                + "".join(archive_card(a, lang) for a in recaps) + "</div>")
+        write_page(path + "index.html", page_shell(
+            lang, head, path, body, weekly_recap.ROUTES["en" if fr else "fr"]))
+
+
+def latest_recap_html(articles):
+    recaps = weekly_recap.editions(articles)
+    if not recaps:
+        return ""
+    latest = recaps[0]
+    blocks = []
+    for lang, archive in weekly_recap.ROUTES.items():
+        fr = lang == "fr"
+        slug = esca(latest["slug"])
+        title = esc(latest["title_" + lang].split(" | ", 1)[0])
+        summary = esc(latest["summary_" + lang])
+        period = esc(weekly_recap.period(latest["iso"], lang, {"fr": date_fr, "en": date_en}))
+        eyebrow = "Dernier Weekly Recap" if fr else "Latest Weekly Recap"
+        read = "Lire le récap" if fr else "Read the recap"
+        older = "Toutes les éditions" if fr else "All editions"
+        cover = (f'<img class="recap-home-cover" src="{esca(latest["cover"])}" alt="" '
+                 'loading="lazy" decoding="async">') if latest["cover"] else ""
+        cover_class = " recap-home-with-cover" if cover else ""
+        blocks.append(f'<div class="recap-home-card{cover_class}" data-lang="{lang}">'
+                      f'<div class="recap-home-copy"><div class="section-label">{eyebrow}</div>'
+                      f'<h2>{title}</h2><p class="recap-period">{period}</p><p>{summary}</p>'
+                      f'<a class="btn btn-fill" href="/{lang}/articles/{slug}/">{read}</a> '
+                      f'<a class="recap-home-archive" href="{archive}">{older}</a></div>{cover}</div>')
+    return '<section class="recap-home" id="weekly-recap">' + "".join(blocks) + "</section>"
+
+
 def gen_sitemap(articles):
     entries = [
         (SITE + "/", TODAY, "1.0"),
@@ -666,6 +738,10 @@ def gen_sitemap(articles):
         for path in routes.values():
             entries.append((SITE + path, TODAY, "0.7"))
     entries.append((SITE + "/quizz/", TODAY, "0.6"))
+    recaps = weekly_recap.editions(articles)
+    if recaps:
+        updated = (recaps[0]["iso"] or TODAY)[:10]
+        entries.extend((SITE + path, updated, "0.7") for path in weekly_recap.ROUTES.values())
     for art in articles:
         lastmod = (art["iso"] or TODAY)[:10]
         entries.append((art["url_fr"], lastmod, "0.7"))
@@ -1020,7 +1096,7 @@ def build_index(articles):
 
     # --- articles (liste statique de vrais liens) ---
     art_rows = []
-    for art in articles[:3]:
+    for art in [a for a in articles if a["category"] != "recaps"][:3]:
         d = ('<span data-lang="fr">%s</span><span data-lang="en">%s</span>'
              % (esc(date_fr(art["iso"])), esc(date_en(art["iso"]))))
         summary = ""
@@ -1037,6 +1113,7 @@ def build_index(articles):
         art_rows.append('<p class="empty-state" data-lang="fr">Les premiers articles arrivent bient\u00f4t.</p>'
                         '<p class="empty-state" data-lang="en">First articles coming soon.</p>')
     content = inject(content, "ARTICLES", "".join(art_rows))
+    content = inject(content, "LATEST_RECAP", latest_recap_html(articles))
 
     parts = re.split(r"<!-- PORTAL_SPLIT:([a-z]+) -->", content)
     sections = dict(zip(parts[1::2], parts[2::2]))
@@ -1149,6 +1226,7 @@ def main():
     print("[build] %d article(s) found" % len(articles))
     gen_article_pages(articles)
     gen_listing_pages(articles)
+    gen_recap_archives(articles)
     gen_signup_pages()
     gen_thanks_pages()
     gen_music_pages(articles)

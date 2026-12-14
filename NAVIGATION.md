@@ -58,3 +58,20 @@ en ligne pointe toujours sur `main`, même depuis un aperçu : ne pas y
 enregistrer de contenu de test. Les formulaires ne sont pas soumis par les
 tests. Un échec de construction ne doit pas servir des pages anciennes ou
 partiellement générées à la place de la nouvelle version.
+
+### Ajouter une édition du JACKSONLAND RECAP.
+
+Dans **Articles / Récaps**, créer un article de catégorie **Weekly Recap**.
+Saisir la date du lundi qui clôt la période (le site calcule le lundi
+précédent), les titres et résumés FR/EN, puis insérer les images à partir de la
+bibliothèque de l’admin. Utiliser un **Titre 2** par actualité, et placer chaque
+image sur sa propre ligne dans le corps du texte. Un même fichier image peut
+être repris dans les deux langues avec un texte alternatif adapté. La
+couverture sert à la carte de l’accueil et aux archives, sans se répéter
+au-dessus du texte.
+
+Une fois l’édition validée et publiée, le site met automatiquement à jour la
+carte du dernier récap en accueil, les archives FR/EN (du plus récent au
+plus ancien), le menu et le sitemap. Aucun changement de code ni lien Canva
+ou Instagram n’est nécessaire. Ne pas enregistrer un essai sur l’admin de
+l’aperçu : comme l’admin du site public, il écrit sur `main`.
