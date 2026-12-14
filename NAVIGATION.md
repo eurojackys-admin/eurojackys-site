@@ -35,7 +35,7 @@ GitHub relance les tests sans publier le site sur chaque demande de fusion
 vers `main`. Pour reproduire les contrôles depuis un clone du dépôt :
 
 ```sh
-python3 -m pip install 'PyYAML==6.0.3' 'playwright==1.58.2'
+python3 -m pip install 'PyYAML==6.0.3' 'playwright==1.62.0'
 python3 -m playwright install chromium
 python3 build.py
 python3 tests/navigation_smoke.py
