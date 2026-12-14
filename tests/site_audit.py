@@ -6,7 +6,7 @@ from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import quote, unquote, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, build_opener, Request, urlopen
 import tomllib
 import xml.etree.ElementTree as ET
@@ -73,7 +73,13 @@ class NoRedirect(HTTPRedirectHandler):
 
 def request(url, follow=True, method="GET", read=False):
     try:
-        req = Request(url, method=method, headers={"User-Agent": "Mozilla/5.0 EuroJackys QA"})
+        parts = urlsplit(url)
+        # Match browser UTF-8 encoding for filenames from the CMS without
+        # double-encoding URLs that already contain percent escapes.
+        escaped = parts._replace(path=quote(parts.path, safe="/%:@!$&'()*+,;=-._~"),
+                                 query=quote(parts.query, safe="%/:?@!$&'()*+,;=-._~"),
+                                 fragment="").geturl()
+        req = Request(escaped, method=method, headers={"User-Agent": "Mozilla/5.0 EuroJackys QA"})
         opener = urlopen if follow else build_opener(NoRedirect()).open
         with opener(req, timeout=15) as response:
             return response.status, response.geturl(), response.headers, response.read() if read else b""
