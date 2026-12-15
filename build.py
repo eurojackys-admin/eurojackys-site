@@ -1179,17 +1179,17 @@ def gen_portal_pages(sections):
 
 
 def gen_music_pages(articles):
-    """A small first edition, with existing articles and no embedded players."""
+    """Bilingual Music page and its existing editorial links."""
     related = {
         "mirrors-sept-ans-apres-les-huit-reflets-de-jackson-wang",
         "papillon-f-te-ses-9-ans-retour-sur-le-premier-single-solo-de-jackson-wang",
         "thank-you-que-nous-disent-vraiment-les-chiffres",
     }
-    spotlight = (
-        ("MAGICMAN 2", 2025, "https://open.spotify.com/album/6grHFyWJvGNZjyLCAHPnrJ"),
-        ("MAGIC MAN", 2022, "https://open.spotify.com/album/0FFckNvS7jWWybDK2oJJ38"),
-        ("MIRRORS", 2019, "https://open.spotify.com/album/3wie3AM5Wz4ccbudJRA5GU"),
-    )
+    from music import music_body
+    releases = load_folder("content/music")
+    playlists = load_folder("content/music-playlists")
+    with open(os.path.join(ROOT, "content/music-settings.yml"), encoding="utf-8") as handle:
+        settings = parse_yaml(handle.read())
     for lang, path in MUSIC_ROUTES.items():
         fr = lang == "fr"
         title = "Musique de Jackson Wang" if fr else "Jackson Wang’s music"
@@ -1197,13 +1197,7 @@ def gen_music_pages(articles):
                  if fr else "Three albums to get to know Jackson Wang’s solo career, with EuroJackys articles to explore further.")
         head = head_block(lang, title + " | EuroJackys", intro, SITE + path,
                           SITE + MUSIC_ROUTES["fr"], SITE + MUSIC_ROUTES["en"])
-        body = '<div class="eyebrow">EuroJackys</div><h1>%s</h1><p class="lead">%s</p>' % (esc(title), esc(intro))
-        body += '<div class="article-body"><h2>%s</h2><ul>' % ("Discographie : trois albums" if fr else "Discography: three albums")
-        for album, year, url in spotlight:
-            action = "Spotify"
-            body += '<li><strong>%s</strong> (%s) · <a href="%s">%s</a></li>' % (esc(album), year, esca(url), esc(action))
-        body += '</ul><p><a href="%s">%s</a></p></div>' % (
-            esca(SPOTIFY_ARTIST), "Retrouver Jackson Wang sur Spotify" if fr else "Find Jackson Wang on Spotify")
+        body = music_body(releases, settings, lang, SPOTIFY_ARTIST, playlists)
         rows = "".join(archive_card(art, lang) for art in articles if art["slug"] in related)
         if rows:
             body += '<h2>%s</h2><div class="article-listing">%s</div>' % ("À lire" if fr else "Further reading", rows)

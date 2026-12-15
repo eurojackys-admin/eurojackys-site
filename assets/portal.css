@@ -136,3 +136,25 @@ html[lang="en"] .ej-nav-list[data-menu-lang="en"]{display:flex}
   html:not([lang="en"]) .recap-home-with-cover[data-lang="fr"],html[lang="en"] .recap-home-with-cover[data-lang="en"]{display:grid}
   .recap-home-cover{margin-top:0}
 }
+
+/* Music · existing EuroJackys shell and colours. */
+.music-index { margin: 1.1rem 0 1.5rem; }
+.music-section { margin: 2rem 0; scroll-margin-top: 6rem; }
+.music-section > h2 { margin-bottom: .8rem; }
+.music-section > h3 { margin: 1.25rem 0 .65rem; }
+.music-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: .9rem; }
+.music-card { min-width: 0; overflow: hidden; border: 1px solid #514229; border-radius: 12px; background: #161310; }
+.music-card > div { padding: 1rem; }
+.music-card h3, .music-card h4 { margin: .35rem 0; line-height: 1.25; color: #f3e4c7; font-size: 1.16rem; }
+.music-card p { margin: .45rem 0 .75rem; color: #e2d5c0; }
+.music-cover, .music-cover img { display: block; width: 100%; }
+.music-cover img { height: auto; aspect-ratio: 1; object-fit: contain; background: #100e0d; }
+.music-meta { font-size: .83rem; color: #dfbd7a; }
+.music-actions { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+.music-link, .music-load { display: inline-block; padding: .55rem .72rem; border: 1px solid #66532e; border-radius: 7px; color: #ffe0a0; background: #1c1711; font: inherit; text-decoration: none; cursor: pointer; }
+.music-link:hover, .music-load:hover { background: #312618; }
+.music-link:focus-visible, .music-load:focus-visible { outline: 2px solid #ffe0a0; outline-offset: 2px; }
+.music-player-slot:not(:empty) { margin: .6rem 0; }
+.music-player-slot iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 5px; }
+.music-player-slot iframe[src*="open.spotify.com"] { aspect-ratio: auto; height: 352px; }
+@media (max-width: 600px) { .music-grid { grid-template-columns: 1fr; } }

@@ -437,3 +437,44 @@ collections:
 
 
 
+
+  - name: "music"
+    label: "🎵 Discographie"
+    folder: "content/music"
+    create: true
+    extension: "yml"
+    format: "yaml"
+    slug: "{{slug}}"
+    fields:
+      - { label: "Titre officiel", name: "title", widget: "string" }
+      - { label: "Année", name: "year", widget: "number", value_type: "int" }
+      - { label: "Catégorie", name: "category", widget: "select", options: [{label: "Album", value: "albums"}, {label: "Single", value: "singles"}, {label: "Collaboration", value: "collabs"}] }
+      - { label: "Artiste et crédits", name: "artist", widget: "string" }
+      - { label: "URL de la pochette officielle", name: "cover", widget: "string", required: false }
+      - { label: "Lien Spotify", name: "spotify", widget: "string", required: false }
+      - { label: "Lien Apple Music", name: "apple", widget: "string", required: false }
+      - { label: "Lien YouTube officiel", name: "youtube", widget: "string", required: false }
+  - name: "music_links"
+    label: "🎧 Liens EuroJackys"
+    files:
+      - name: "music_settings"
+        label: "Spotify et Stationhead"
+        file: "content/music-settings.yml"
+        fields:
+          - { label: "Lien du profil Spotify EuroJackys", name: "spotify_profile", widget: "string", required: false }
+          - { label: "Lien de la station Stationhead", name: "stationhead", widget: "string", required: false }
+
+
+  - name: "music_playlists"
+    label: "🎼 Playlists Spotify"
+    label_singular: "Playlist Spotify"
+    folder: "content/music-playlists"
+    create: true
+    delete: true
+    extension: "yml"
+    format: "yaml"
+    slug: "{{slug}}"
+    fields:
+      - { label: "Nom de la playlist", name: "title", widget: "string" }
+      - { label: "Lien Spotify", name: "url", widget: "string", hint: "Dans Spotify : ⋯ → Partager → Copier le lien de la playlist. La playlist doit être publique." }
+      - { label: "Ordre d’affichage (1 = première)", name: "order", widget: "number", value_type: "int", min: 1, required: false }

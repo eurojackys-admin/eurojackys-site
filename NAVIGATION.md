@@ -82,3 +82,10 @@ carte du dernier récap en accueil, les archives FR/EN (du plus récent au
 plus ancien), le menu et le sitemap. Aucun changement de code ni lien Canva
 ou Instagram n’est nécessaire. Ne pas enregistrer un essai sur l’admin de
 l’aperçu : comme l’admin du site public, il écrit sur `main`.
+
+## Musique
+- Les URL existantes `/fr/musique/` et `/en/music/` ne changent pas. Le catalogue est partagé par les deux langues, généré au build à partir de `content/music/`, éditable dans **Discographie**. Les catégories et boutons sont traduits; le titre officiel, les crédits et la date restent communs.
+- Utiliser des visuels issus d'une source officielle et garder les crédits et liens d'écoute. Ne pas télécharger ni republier les fichiers audio/vidéo. La sélection et les vidéos se trouvent dans `music.py`; les lecteurs tiers ne démarrent qu'au clic et les liens directs restent affichés.
+- Dans **Liens EuroJackys**, saisir le lien du profil Spotify et celui de la station Stationhead. Dans **Playlists Spotify**, ajouter une fiche par playlist publique avec son nom, son URL de partage et, au besoin, son ordre. Chaque fiche alimente les deux langues. Laisser vide si le lien n'est pas confirmé. Le lecteur Spotify lit la playlist sélectionnée sans nouvelle saisie de morceaux sur le site. La station s'ouvre sur Stationhead, sans détecteur de direct ni lecteur tiers non officiel.
+- NFC : conserver `/go/100-ways` sur l'autocollant. Modifier uniquement la destination de la redirection 302 dans `netlify.toml` (et son test) si nécessaire. Vérifier le clip et le scan sur un aperçu Netlify avant impression; la simulation locale ne vérifie ni Netlify ni un autocollant physique.
+- Vérifications : `python3 build.py`, `python3 tests/music_smoke.py` et la suite de navigation/publication.
