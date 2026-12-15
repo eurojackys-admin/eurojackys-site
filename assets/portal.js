@@ -79,3 +79,16 @@
   category.addEventListener('change', filter);
   filter();
 })();
+
+// Start official players only on an intentional click; outbound links remain visible.
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('.music-load');
+  if (!button) return;
+  const frame = document.createElement('iframe');
+  frame.src = button.dataset.player;
+  frame.title = button.dataset.title;
+  frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  button.replaceWith(frame);
+  frame.focus();
+});

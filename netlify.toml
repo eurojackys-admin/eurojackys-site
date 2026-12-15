@@ -9,3 +9,9 @@
   from = "/articles/"
   to = "/fr/articles/"
   status = 301
+
+# The tag keeps this EuroJackys URL even if we change the music destination.
+[[redirects]]
+  from = "/go/100-ways"
+  to = "https://www.youtube.com/watch?v=87VRaM5_bAE"
+  status = 302
