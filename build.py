@@ -27,6 +27,7 @@ from community_map import render_community_map
 from navigation import MUSIC_ROUTES, SPOTIFY_ARTIST, Navigation
 from datetime import date
 import weekly_recap
+import jackyroscope
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://eurojackys.com"
@@ -724,7 +725,7 @@ def latest_recap_html(articles):
     return '<section class="recap-home" id="weekly-recap">' + "".join(blocks) + "</section>"
 
 
-def gen_sitemap(articles):
+def gen_sitemap(articles, jacky_editions=()):
     entries = [
         (SITE + "/", TODAY, "1.0"),
         (SITE + "/fr/a-propos/", TODAY, "0.8"),
@@ -746,6 +747,11 @@ def gen_sitemap(articles):
         lastmod = (art["iso"] or TODAY)[:10]
         entries.append((art["url_fr"], lastmod, "0.7"))
         entries.append((art["url_en"], lastmod, "0.7"))
+    if jacky_editions:
+        entries.extend((SITE + path, jacky_editions[0]["end"], "0.7")
+                       for path in jackyroscope.ROUTES.values())
+        entries.extend((SITE + jackyroscope.issue_url(lang, issue), issue["end"], "0.7")
+                       for issue in jacky_editions for lang in jackyroscope.ROUTES)
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, lastmod, prio in entries:
@@ -984,7 +990,7 @@ def inject(content, marker, inner):
     return pattern.sub(start + inner + end, content)
 
 
-def build_index(articles):
+def build_index(articles, jacky_editions=()):
     idx_path = os.path.join(ROOT, "index.html")
     with open(idx_path, "r", encoding="utf-8") as f:
         content = f.read()
@@ -1054,7 +1060,13 @@ def build_index(articles):
                      f=bi(p.get("freq_fr", ""), p.get("freq_en", "")),
                      dfr=esc(p.get("desc_fr", "")),
                      den=esc(p.get("desc_en") or p.get("desc_fr", ""))))
-        if p["_file"] == "throwback-friday.yml":
+        if p["_file"] == "jackyroscope.yml" and jacky_editions:
+            links = "".join(
+                '<a class="ext-link" data-lang="%s" href="%s">%s</a>' %
+                (lang, jackyroscope.issue_url(lang, jacky_editions[0]), label)
+                for lang, label in (("fr", "Lire l’édition"), ("en", "Read the edition")))
+            cards.append('<div class="project-card">%s%s</div>' % (inner, links))
+        elif p["_file"] == "throwback-friday.yml":
             title = bi("Voir sur Instagram", "View on Instagram")
             more = ('<a class="ext-link" href="%s" target="_blank" rel="noopener">%s</a>'
                     % (esca(link), title)) if link else ""
@@ -1117,13 +1129,13 @@ def build_index(articles):
 
     parts = re.split(r"<!-- PORTAL_SPLIT:([a-z]+) -->", content)
     sections = dict(zip(parts[1::2], parts[2::2]))
-    gen_portal_pages(sections)
+    gen_portal_pages(sections, jacky_editions)
     with open(idx_path, "w", encoding="utf-8") as f:
         f.write(parts[0])
     print("[build] index.html updated")
 
 
-def gen_portal_pages(sections):
+def gen_portal_pages(sections, jacky_editions=()):
     names = {
         "calendar": ("Calendrier", "Calendar"), "projects": ("Projets de fans", "Fan projects"),
         "fun": ("Fun Zone", "Fun Zone"), "gallery": ("Galerie", "Gallery"),
@@ -1145,9 +1157,12 @@ def gen_portal_pages(sections):
                 action = "Faire le quiz →" if lang == "fr" else "Take the quiz →"
                 body = ('<div class="fun-feature"><div class="eyebrow">THE JACKY QUIZ</div><h2>%s</h2><p>%s</p>'
                         '<a class="btn" href="/quizz/?lang=%s">%s</a></div>' % (label, detail, lang, action))
-                # Link playful recurring formats using their existing CMS links, never guessed URLs.
-                for project in sorted(load_folder("content/projects"), key=by_order):
-                    if project["_file"] == "jackyroscope.yml" or "star of" in project.get("title", "").lower():
+                if jacky_editions:
+                    issue = jacky_editions[0]
+                    body += jackyroscope.feature_html(issue, lang, jackyroscope.period(issue, lang, date_fr, date_en))
+                # Preserve the existing card when no editions have been added yet.
+                for project in ([] if jacky_editions else load_folder("content/projects")):
+                    if project["_file"] == "jackyroscope.yml":
                         link = fix_url(project.get("link", ""))
                         desc = project.get("desc_fr" if lang == "fr" else "desc_en") or project.get("desc_fr", "")
                         anchor = ' id="jackyroscope"' if project["_file"] == "jackyroscope.yml" else ""
@@ -1212,9 +1227,33 @@ def update_about_navigation():
         write_page(path + "index.html", site_navigation.replace(source, (lang,), path))
 
 
+def gen_jackyroscope(jacky_editions):
+    if not jacky_editions:
+        return
+    for lang, archive in jackyroscope.ROUTES.items():
+        other = "en" if lang == "fr" else "fr"
+        label = "Archives du Jackyroscope" if lang == "fr" else "Jackyroscope archive"
+        format_period = lambda issue: jackyroscope.period(issue, lang, date_fr, date_en)
+        head = head_block(lang, label + " | EuroJackys", label + " · EuroJackys.",
+                          SITE + archive, SITE + jackyroscope.ROUTES["fr"],
+                          SITE + jackyroscope.ROUTES["en"])
+        body = jackyroscope.archive_body(jacky_editions, lang, format_period)
+        write_page(archive + "index.html", page_shell(lang, head, archive, body, jackyroscope.ROUTES[other]))
+        for issue in jacky_editions:
+            dates = format_period(issue)
+            path = jackyroscope.issue_url(lang, issue)
+            fr = jackyroscope.issue_url("fr", issue)
+            en = jackyroscope.issue_url("en", issue)
+            head = head_block(lang, f"Jackyroscope · {dates} | EuroJackys",
+                              issue["intro"][lang], SITE + path, SITE + fr, SITE + en)
+            body = jackyroscope.issue_body(issue, lang, dates)
+            write_page(path + "index.html", page_shell(lang, head, path, body, en if lang == "fr" else fr))
+
+
 def main():
     global site_navigation
     articles = load_articles()
+    jacky_editions = jackyroscope.load_editions(os.path.join(ROOT, "content", "jackyroscope"))
     projects = {p["_file"][:-4] for p in load_folder("content/projects") if p["_file"].endswith(".yml")}
     site_navigation = Navigation(articles, PORTAL_ROUTES, projects)
     print("[build] %d article(s) found" % len(articles))
@@ -1224,8 +1263,9 @@ def main():
     gen_signup_pages()
     gen_thanks_pages()
     gen_music_pages(articles)
-    gen_sitemap(articles)
-    build_index(articles)
+    gen_jackyroscope(jacky_editions)
+    gen_sitemap(articles, jacky_editions)
+    build_index(articles, jacky_editions)
     update_about_navigation()
     print("[build] done.")
 

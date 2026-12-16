@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "titre": "The Jackyroscope",
+  "debut": "2026-12-09",
+  "fin": "2026-12-15",
+  "intro": {
+    "fr": "Nouvelle Lune en Sagittaire, Saturne et Neptune repartent en marche directe, Jupiter fait marche arrière. Même les planètes semblent avoir du mal à suivre le planning de Jackson.",
+    "en": "New Moon in Sagittarius, Saturn and Neptune turn direct, and Jupiter starts moving backwards. Even the planets seem to be struggling to keep up with Jackson's schedule."
+  },
+  "signs": [
+    {
+      "sign": "BÉLIER / ARIES",
+      "fr": "Saturne revient dans le jeu et te recommande la maîtrise de soi. Après avoir vu Jackson faire de l'escrime, tu envisages plutôt une reconversion sportive.",
+      "en": "Saturn is back in the game and recommends self-control. After watching Jackson fence, you're considering a career change instead."
+    },
+    {
+      "sign": "TAUREAU / TAURUS",
+      "fr": "Vénus et Pluton mettent ta patience à l'épreuve. Quelqu'un ose te dire que toutes les vidéos de la tournée se ressemblent. Respire. La prison n'est pas une option.",
+      "en": "Venus and Pluto test your patience. Someone dares to say all the tour videos look the same. Breathe. Prison is not an option."
+    },
+    {
+      "sign": "GÉMEAUX / GEMINI",
+      "fr": "Mercure et Mars se disputent. Tu avais prévu de ne plus participer aux débats sur X. Félicitations pour ces onze minutes de maturité.",
+      "en": "Mercury and Mars are arguing. You promised yourself you'd stop getting involved in debates on X. Congratulations on those eleven minutes of maturity."
+    },
+    {
+      "sign": "CANCER / CANCER",
+      "fr": "La Lune amplifie tes émotions. Jackson remercie ses fans, tu pleures. Il s'allonge sur scène, tu t'inquiètes. Cet homme représente une charge émotionnelle à temps plein.",
+      "en": "The Moon intensifies your emotions. Jackson thanks his fans, you cry. He lies down onstage, you worry. This man is a full-time emotional responsibility."
+    },
+    {
+      "sign": "LION / LEO",
+      "fr": "Jupiter rétrograde dans ton signe et t'invite à revoir tes ambitions. Être officiellement responsable de la garde-robe de Jackson reste malheureusement un poste imaginaire.",
+      "en": "Jupiter goes retrograde in your sign and asks you to reconsider your ambitions. Being officially in charge of Jackson's wardrobe remains, unfortunately, an imaginary job."
+    },
+    {
+      "sign": "VIERGE / VIRGO",
+      "fr": "Mars dans ton signe stimule ton perfectionnisme. Tu analyses les photos ratées de Ningbo. Certaines ressemblent davantage à des preuves d'activité paranormale.",
+      "en": "Mars in your sign fuels your perfectionism. You're analysing the blurry Ningbo concert photos. Some look more like evidence of paranormal activity."
+    },
+    {
+      "sign": "BALANCE / LIBRA",
+      "fr": "Vénus et Mars favorisent l'harmonie. Tu décides de ne plus juger les choix vestimentaires de Jackson. Sauf les chaussures. Il faut bien conserver quelques principes.",
+      "en": "Venus and Mars encourage harmony. You decide to stop judging Jackson's fashion choices. Except the shoes. You have to maintain some principles."
+    },
+    {
+      "sign": "SCORPION / SCORPIO",
+      "fr": "Vénus dans ton signe intensifie tes passions. Jackson apparaît sans maquillage et tu comprends soudain pourquoi certaines informations devraient être classées dangereuses pour le public.",
+      "en": "Venus in your sign intensifies your passions. Jackson appears barefaced, and you suddenly understand why some content should come with a public safety warning."
+    },
+    {
+      "sign": "SAGITTAIRE / SAGITTARIUS",
+      "fr": "La Nouvelle Lune dans ton signe encourage l'apprentissage. Ton vocabulaire chinois progresse : tu connais désormais Damai et Daobi. Le professeur de mandarin appréciera modérément.",
+      "en": "The New Moon in your sign encourages learning. Your Chinese vocabulary is expanding: you now know Damai and Daobi. Your Mandarin teacher may be less impressed."
+    },
+    {
+      "sign": "CAPRICORNE / CAPRICORN",
+      "fr": "La Lune dans ton signe favorise l'organisation. Avec Chengdu les 11 et 12 décembre, ton agenda professionnel comporte mystérieusement deux réunions intitulées MAGICMAN 2.",
+      "en": "The Moon in your sign encourages organisation. With Chengdu on December 11 and 12, your work calendar mysteriously features two meetings called MAGICMAN 2."
+    },
+    {
+      "sign": "VERSEAU / AQUARIUS",
+      "fr": "La Lune rencontre Pluton dans ton signe. Tu souhaites révolutionner le fandom en créant un musée international des photos ratées de Jackson. Enfin un projet culturel ambitieux.",
+      "en": "The Moon meets Pluto in your sign. You want to revolutionise the fandom by creating an international museum of terrible Jackson photos. Finally, an ambitious cultural project."
+    },
+    {
+      "sign": "POISSONS / PISCES",
+      "fr": "Neptune repart en marche directe et te conseille de revenir à la réalité. Tu refuses poliment. Ton univers parallèle bénéficie d'une bien meilleure distribution.",
+      "en": "Neptune turns direct and advises you to return to reality. You politely decline. Your parallel universe has a much better cast."
+    }
+  ],
+  "signes": [
+    {
+      "nom": "BÉLIER / ARIES",
+      "emoji": "♈",
+      "fr": "Saturne revient dans le jeu et te recommande la maîtrise de soi. Après avoir vu Jackson faire de l'escrime, tu envisages plutôt une reconversion sportive.",
+      "en": "Saturn is back in the game and recommends self-control. After watching Jackson fence, you're considering a career change instead."
+    },
+    {
+      "nom": "TAUREAU / TAURUS",
+      "emoji": "♉",
+      "fr": "Vénus et Pluton mettent ta patience à l'épreuve. Quelqu'un ose te dire que toutes les vidéos de la tournée se ressemblent. Respire. La prison n'est pas une option.",
+      "en": "Venus and Pluto test your patience. Someone dares to say all the tour videos look the same. Breathe. Prison is not an option."
+    },
+    {
+      "nom": "GÉMEAUX / GEMINI",
+      "emoji": "♊",
+      "fr": "Mercure et Mars se disputent. Tu avais prévu de ne plus participer aux débats sur X. Félicitations pour ces onze minutes de maturité.",
+      "en": "Mercury and Mars are arguing. You promised yourself you'd stop getting involved in debates on X. Congratulations on those eleven minutes of maturity."
+    },
+    {
+      "nom": "CANCER / CANCER",
+      "emoji": "♋",
+      "fr": "La Lune amplifie tes émotions. Jackson remercie ses fans, tu pleures. Il s'allonge sur scène, tu t'inquiètes. Cet homme représente une charge émotionnelle à temps plein.",
+      "en": "The Moon intensifies your emotions. Jackson thanks his fans, you cry. He lies down onstage, you worry. This man is a full-time emotional responsibility."
+    },
+    {
+      "nom": "LION / LEO",
+      "emoji": "♌",
+      "fr": "Jupiter rétrograde dans ton signe et t'invite à revoir tes ambitions. Être officiellement responsable de la garde-robe de Jackson reste malheureusement un poste imaginaire.",
+      "en": "Jupiter goes retrograde in your sign and asks you to reconsider your ambitions. Being officially in charge of Jackson's wardrobe remains, unfortunately, an imaginary job."
+    },
+    {
+      "nom": "VIERGE / VIRGO",
+      "emoji": "♍",
+      "fr": "Mars dans ton signe stimule ton perfectionnisme. Tu analyses les photos ratées de Ningbo. Certaines ressemblent davantage à des preuves d'activité paranormale.",
+      "en": "Mars in your sign fuels your perfectionism. You're analysing the blurry Ningbo concert photos. Some look more like evidence of paranormal activity."
+    },
+    {
+      "nom": "BALANCE / LIBRA",
+      "emoji": "♎",
+      "fr": "Vénus et Mars favorisent l'harmonie. Tu décides de ne plus juger les choix vestimentaires de Jackson. Sauf les chaussures. Il faut bien conserver quelques principes.",
+      "en": "Venus and Mars encourage harmony. You decide to stop judging Jackson's fashion choices. Except the shoes. You have to maintain some principles."
+    },
+    {
+      "nom": "SCORPION / SCORPIO",
+      "emoji": "♏",
+      "fr": "Vénus dans ton signe intensifie tes passions. Jackson apparaît sans maquillage et tu comprends soudain pourquoi certaines informations devraient être classées dangereuses pour le public.",
+      "en": "Venus in your sign intensifies your passions. Jackson appears barefaced, and you suddenly understand why some content should come with a public safety warning."
+    },
+    {
+      "nom": "SAGITTAIRE / SAGITTARIUS",
+      "emoji": "♐",
+      "fr": "La Nouvelle Lune dans ton signe encourage l'apprentissage. Ton vocabulaire chinois progresse : tu connais désormais Damai et Daobi. Le professeur de mandarin appréciera modérément.",
+      "en": "The New Moon in your sign encourages learning. Your Chinese vocabulary is expanding: you now know Damai and Daobi. Your Mandarin teacher may be less impressed."
+    },
+    {
+      "nom": "CAPRICORNE / CAPRICORN",
+      "emoji": "♑",
+      "fr": "La Lune dans ton signe favorise l'organisation. Avec Chengdu les 11 et 12 décembre, ton agenda professionnel comporte mystérieusement deux réunions intitulées MAGICMAN 2.",
+      "en": "The Moon in your sign encourages organisation. With Chengdu on December 11 and 12, your work calendar mysteriously features two meetings called MAGICMAN 2."
+    },
+    {
+      "nom": "VERSEAU / AQUARIUS",
+      "emoji": "♒",
+      "fr": "La Lune rencontre Pluton dans ton signe. Tu souhaites révolutionner le fandom en créant un musée international des photos ratées de Jackson. Enfin un projet culturel ambitieux.",
+      "en": "The Moon meets Pluto in your sign. You want to revolutionise the fandom by creating an international museum of terrible Jackson photos. Finally, an ambitious cultural project."
+    },
+    {
+      "nom": "POISSONS / PISCES",
+      "emoji": "♓",
+      "fr": "Neptune repart en marche directe et te conseille de revenir à la réalité. Tu refuses poliment. Ton univers parallèle bénéficie d'une bien meilleure distribution.",
+      "en": "Neptune turns direct and advises you to return to reality. You politely decline. Your parallel universe has a much better cast."
+    }
+  ],
+  "outro": {
+    "text": "Saturne reprend le contrôle. Jupiter recule. Neptune retrouve la réalité. Les Jackys, eux, attendent Chengdu. Chacun ses priorités.\n\nSaturn takes control. Jupiter steps back. Neptune returns to reality. Meanwhile, Jackys are waiting for Chengdu. Everyone has their priorities.\n\n🏆 Signe de la semaine / Sign of the week\n♐ Sagittaire / Sagittarius\nNouvelle Lune, nouvelles connaissances et deux mots de mandarin potentiellement inutilisables à la billetterie.\n\nNew Moon, new knowledge and two Mandarin words you probably shouldn't use at the ticket office.\n\n✨ JACKYROSCOPE\nCosmic accuracy: questionable.\nJacky accuracy: 100%.\nFinancial advice: unavailable.",
+    "en": "Saturne reprend le contrôle. Jupiter recule. Neptune retrouve la réalité. Les Jackys, eux, attendent Chengdu. Chacun ses priorités.\n\nSaturn takes control. Jupiter steps back. Neptune returns to reality. Meanwhile, Jackys are waiting for Chengdu. Everyone has their priorities.\n\n🏆 Signe de la semaine / Sign of the week\n♐ Sagittaire / Sagittarius\nNouvelle Lune, nouvelles connaissances et deux mots de mandarin potentiellement inutilisables à la billetterie.\n\nNew Moon, new knowledge and two Mandarin words you probably shouldn't use at the ticket office.\n\n✨ JACKYROSCOPE\nCosmic accuracy: questionable.\nJacky accuracy: 100%.\nFinancial advice: unavailable."
+  }
+}

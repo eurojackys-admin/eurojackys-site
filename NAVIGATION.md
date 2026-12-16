@@ -89,3 +89,21 @@ l’aperçu : comme l’admin du site public, il écrit sur `main`.
 - Dans **Liens EuroJackys**, saisir le lien du profil Spotify et celui de la station Stationhead. Dans **Playlists Spotify**, ajouter une fiche par playlist publique avec son nom, son URL de partage et, au besoin, son ordre. Chaque fiche alimente les deux langues. Laisser vide si le lien n'est pas confirmé. Le lecteur Spotify lit la playlist sélectionnée sans nouvelle saisie de morceaux sur le site. La station s'ouvre sur Stationhead, sans détecteur de direct ni lecteur tiers non officiel.
 - NFC : conserver `/go/100-ways` sur l'autocollant. Modifier uniquement la destination de la redirection 302 dans `netlify.toml` (et son test) si nécessaire. Vérifier le clip et le scan sur un aperçu Netlify avant impression; la simulation locale ne vérifie ni Netlify ni un autocollant physique.
 - Vérifications : `python3 build.py`, `python3 tests/music_smoke.py` et la suite de navigation/publication.
+### Jackyroscope à partir de Magic Jackyroscope
+
+Une fois les textes bilingues et le fichier approuvés, déposer le JSON
+**inchangé** dans `content/jackyroscope/` sur la branche de préparation.
+Nom conseillé : date de début ISO (`2026-12-09.json`). Magic Jackyroscope
+reçoit le même fichier qu’avant, sans modification de l’application.
+
+Le site lit `debut`, `fin`, `intro.fr/en`, les 12 entrées
+`signs[].sign/fr/en` et `outro.text`. Le générateur ne reprend pas le
+champ historique `signes` ni les anciennes rubriques (verdict cosmique et
+signe de la semaine), même dans les archives. Le site conserve seulement
+la signature à partir du marqueur `✨ JACKYROSCOPE`. Toute édition
+invalide ou de date de début dupliquée fait échouer le build sans remplacer
+le dernier site déployé. La Jacky Zone et la carte Projets affichent l’édition
+la plus récente par date de début ; toutes les éditions ont leur propre
+adresse FR/EN et sont classées dans les archives. Ne fusionner que les
+éditions autorisées : déposer un JSON ou l’importer dans Magic ne publie
+rien à lui seul. Ne pas stocker de brouillon dans `main`.
