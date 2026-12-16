@@ -158,3 +158,19 @@ html[lang="en"] .ej-nav-list[data-menu-lang="en"]{display:flex}
 .music-player-slot iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 5px; }
 .music-player-slot iframe[src*="open.spotify.com"] { aspect-ratio: auto; height: 352px; }
 @media (max-width: 600px) { .music-grid { grid-template-columns: 1fr; } }
+/* Jackyroscope: published editions use the site's native black-and-gold palette. */
+.jacky-edition{max-width:1000px;margin:0 auto}
+.jacky-edition h1{color:var(--gold-soft);margin:14px 0 5px}
+.jacky-dates{color:var(--gold-soft);font-weight:700;margin:.15rem 0 .8rem}
+.jacky-intro{max-width:66ch;color:var(--cream);margin:0 0 1.5rem}
+.jacky-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:24px 0}
+.jacky-sign{min-width:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-soft);padding:clamp(16px,3vw,28px)}
+.jacky-sign h2{color:var(--gold-soft);margin:0 0 .45rem;font-size:1.2rem}
+.jacky-sign p{color:var(--ink);margin:0;line-height:1.6}
+.jacky-outro{font-style:italic;border-top:1px solid var(--line);padding:1rem 0;color:var(--ink)}
+.jacky-list{list-style:none;padding:0}
+.jacky-list li{border:1px solid var(--line);margin:10px 0;padding:14px 18px;background:var(--bg-soft);display:flex;gap:8px 20px;flex-wrap:wrap}
+.jacky-list a{color:var(--gold-soft)}
+.jacky-list .jacky-dates{margin:0;font-size:.84rem}
+@media(min-width:700px){.jacky-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1060px){.jacky-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

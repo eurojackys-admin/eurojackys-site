@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "titre": "The Jackyroscope",
+  "debut": "2026-12-16",
+  "fin": "2026-12-22",
+  "intro": {
+    "fr": "Premier quartier de Lune en Poissons, trigone Soleil-Jupiter et arrivée du Soleil en Capricorne. L'univers nous recommande de ralentir et de revoir nos priorités. Une recommandation que nous aimerions transmettre à une certaine personne…",
+    "en": "First Quarter Moon in Pisces, Sun trine Jupiter, and the Sun entering Capricorn. The universe recommends slowing down and reconsidering our priorities. A recommendation we'd like to pass on to a certain someone…"
+  },
+  "signs": [
+    {
+      "sign": "BÉLIER / ARIES",
+      "fr": "La Lune entre dans ton signe et réveille ton instinct de commandement. Tu envisages de confisquer le passeport de Jackson pour lui imposer des vacances.",
+      "en": "The Moon enters your sign and awakens your leadership instincts. You're considering confiscating Jackson's passport to enforce a holiday."
+    },
+    {
+      "sign": "TAUREAU / TAURUS",
+      "fr": "La Lune dans ton signe réclame du repos, un plaid et du chocolat chaud. Tu viens d'élaborer un programme de vacances plus raisonnable que celui de TEAM WANG.",
+      "en": "The Moon in your sign calls for rest, a blanket and hot chocolate. You've just designed a more sensible holiday schedule than TEAM WANG."
+    },
+    {
+      "sign": "GÉMEAUX / GEMINI",
+      "fr": "Mercure en Sagittaire stimule tes talents linguistiques. Tu comprends désormais les annonces en chinois, les commentaires en thaï et les insultes en espagnol. Merci, Jackson, pour cette formation internationale.",
+      "en": "Mercury in Sagittarius boosts your language skills. You now understand Chinese announcements, Thai comments and Spanish insults. Thank you, Jackson, for this international education."
+    },
+    {
+      "sign": "CANCER / CANCER",
+      "fr": "Le premier quartier de Lune en Poissons réveille ton instinct protecteur. Tu voudrais préparer une soupe à Jackson, lui donner une couverture et désactiver son réveil jusqu'en janvier.",
+      "en": "The First Quarter Moon in Pisces awakens your protective instincts. You want to make Jackson some soup, give him a blanket and disable his alarm until January."
+    },
+    {
+      "sign": "LION / LEO",
+      "fr": "Le trigone Soleil-Jupiter stimule ta confiance. Tu prépares ton pull moche de Noël avec l'ambition artistique d'un directeur de création chez Louis Vuitton.",
+      "en": "The Sun-Jupiter trine boosts your confidence. You're preparing your ugly Christmas jumper with the artistic ambition of a Louis Vuitton creative director."
+    },
+    {
+      "sign": "VIERGE / VIRGO",
+      "fr": "Mars dans ton signe renforce ton sens de l'organisation. Tu as créé un planning de repos pour Jackson, avec des pauses obligatoires. Il manque simplement son consentement.",
+      "en": "Mars in your sign strengthens your organisational skills. You've created a rest schedule for Jackson, complete with mandatory breaks. Only his consent is missing."
+    },
+    {
+      "sign": "BALANCE / LIBRA",
+      "fr": "Vénus en Scorpion approfondit tes sentiments. Tu hésites entre envoyer des cœurs à Jackson et lui passer un savon. Finalement, tu feras les deux.",
+      "en": "Venus in Scorpio deepens your feelings. You're torn between sending Jackson hearts and giving him a serious telling-off. You'll probably do both."
+    },
+    {
+      "sign": "SCORPION / SCORPIO",
+      "fr": "Vénus dans ton signe intensifie tes passions. Tu écoutes Hate to Love avec une conviction inquiétante. Les voisins commencent à se poser des questions sur ta vie sentimentale.",
+      "en": "Venus in your sign intensifies your passions. You're listening to Hate to Love with alarming conviction. Your neighbours are starting to wonder about your love life."
+    },
+    {
+      "sign": "SAGITTAIRE / SAGITTARIUS",
+      "fr": "Le Soleil quitte bientôt ton signe. Tu termines ta saison en découvrant que ton fuseau horaire naturel n'est pas celui de ton pays, mais celui de Jackson.",
+      "en": "The Sun is about to leave your sign. You're ending your season by discovering that your natural time zone isn't your country's, but Jackson's."
+    },
+    {
+      "sign": "CAPRICORNE / CAPRICORN",
+      "fr": "Le Soleil entre dans ton signe le 21 décembre. Pour ton anniversaire, tu ne demandes rien d'extravagant : une tournée européenne et un Jackson raisonnable. Apparemment, c'est beaucoup demander.",
+      "en": "The Sun enters your sign on December 21. You're not asking for anything extravagant for your birthday: a European tour and a sensible Jackson. Apparently, that's asking a lot."
+    },
+    {
+      "sign": "VERSEAU / AQUARIUS",
+      "fr": "Pluton dans ton signe stimule ton esprit révolutionnaire. Tu proposes la création d'un syndicat international des Jackys, avec droit à la déconnexion et indemnités pour ascenseur émotionnel.",
+      "en": "Pluto in your sign fuels your revolutionary spirit. You're proposing an international Jacky union, with the right to disconnect and compensation for emotional rollercoasters."
+    },
+    {
+      "sign": "POISSONS / PISCES",
+      "fr": "Le premier quartier de Lune dans ton signe t'encourage à concrétiser tes rêves. Mais épouser Jackson dans Les Sims, ça ne compte pas, même avec une très belle cérémonie.",
+      "en": "The First Quarter Moon in your sign encourages you to make your dreams come true. But marrying Jackson in The Sims doesn't count, even with a beautiful wedding."
+    }
+  ],
+  "signes": [
+    {
+      "nom": "BÉLIER / ARIES",
+      "emoji": "♈",
+      "fr": "La Lune entre dans ton signe et réveille ton instinct de commandement. Tu envisages de confisquer le passeport de Jackson pour lui imposer des vacances.",
+      "en": "The Moon enters your sign and awakens your leadership instincts. You're considering confiscating Jackson's passport to enforce a holiday."
+    },
+    {
+      "nom": "TAUREAU / TAURUS",
+      "emoji": "♉",
+      "fr": "La Lune dans ton signe réclame du repos, un plaid et du chocolat chaud. Tu viens d'élaborer un programme de vacances plus raisonnable que celui de TEAM WANG.",
+      "en": "The Moon in your sign calls for rest, a blanket and hot chocolate. You've just designed a more sensible holiday schedule than TEAM WANG."
+    },
+    {
+      "nom": "GÉMEAUX / GEMINI",
+      "emoji": "♊",
+      "fr": "Mercure en Sagittaire stimule tes talents linguistiques. Tu comprends désormais les annonces en chinois, les commentaires en thaï et les insultes en espagnol. Merci, Jackson, pour cette formation internationale.",
+      "en": "Mercury in Sagittarius boosts your language skills. You now understand Chinese announcements, Thai comments and Spanish insults. Thank you, Jackson, for this international education."
+    },
+    {
+      "nom": "CANCER / CANCER",
+      "emoji": "♋",
+      "fr": "Le premier quartier de Lune en Poissons réveille ton instinct protecteur. Tu voudrais préparer une soupe à Jackson, lui donner une couverture et désactiver son réveil jusqu'en janvier.",
+      "en": "The First Quarter Moon in Pisces awakens your protective instincts. You want to make Jackson some soup, give him a blanket and disable his alarm until January."
+    },
+    {
+      "nom": "LION / LEO",
+      "emoji": "♌",
+      "fr": "Le trigone Soleil-Jupiter stimule ta confiance. Tu prépares ton pull moche de Noël avec l'ambition artistique d'un directeur de création chez Louis Vuitton.",
+      "en": "The Sun-Jupiter trine boosts your confidence. You're preparing your ugly Christmas jumper with the artistic ambition of a Louis Vuitton creative director."
+    },
+    {
+      "nom": "VIERGE / VIRGO",
+      "emoji": "♍",
+      "fr": "Mars dans ton signe renforce ton sens de l'organisation. Tu as créé un planning de repos pour Jackson, avec des pauses obligatoires. Il manque simplement son consentement.",
+      "en": "Mars in your sign strengthens your organisational skills. You've created a rest schedule for Jackson, complete with mandatory breaks. Only his consent is missing."
+    },
+    {
+      "nom": "BALANCE / LIBRA",
+      "emoji": "♎",
+      "fr": "Vénus en Scorpion approfondit tes sentiments. Tu hésites entre envoyer des cœurs à Jackson et lui passer un savon. Finalement, tu feras les deux.",
+      "en": "Venus in Scorpio deepens your feelings. You're torn between sending Jackson hearts and giving him a serious telling-off. You'll probably do both."
+    },
+    {
+      "nom": "SCORPION / SCORPIO",
+      "emoji": "♏",
+      "fr": "Vénus dans ton signe intensifie tes passions. Tu écoutes Hate to Love avec une conviction inquiétante. Les voisins commencent à se poser des questions sur ta vie sentimentale.",
+      "en": "Venus in your sign intensifies your passions. You're listening to Hate to Love with alarming conviction. Your neighbours are starting to wonder about your love life."
+    },
+    {
+      "nom": "SAGITTAIRE / SAGITTARIUS",
+      "emoji": "♐",
+      "fr": "Le Soleil quitte bientôt ton signe. Tu termines ta saison en découvrant que ton fuseau horaire naturel n'est pas celui de ton pays, mais celui de Jackson.",
+      "en": "The Sun is about to leave your sign. You're ending your season by discovering that your natural time zone isn't your country's, but Jackson's."
+    },
+    {
+      "nom": "CAPRICORNE / CAPRICORN",
+      "emoji": "♑",
+      "fr": "Le Soleil entre dans ton signe le 21 décembre. Pour ton anniversaire, tu ne demandes rien d'extravagant : une tournée européenne et un Jackson raisonnable. Apparemment, c'est beaucoup demander.",
+      "en": "The Sun enters your sign on December 21. You're not asking for anything extravagant for your birthday: a European tour and a sensible Jackson. Apparently, that's asking a lot."
+    },
+    {
+      "nom": "VERSEAU / AQUARIUS",
+      "emoji": "♒",
+      "fr": "Pluton dans ton signe stimule ton esprit révolutionnaire. Tu proposes la création d'un syndicat international des Jackys, avec droit à la déconnexion et indemnités pour ascenseur émotionnel.",
+      "en": "Pluto in your sign fuels your revolutionary spirit. You're proposing an international Jacky union, with the right to disconnect and compensation for emotional rollercoasters."
+    },
+    {
+      "nom": "POISSONS / PISCES",
+      "emoji": "♓",
+      "fr": "Le premier quartier de Lune dans ton signe t'encourage à concrétiser tes rêves. Mais épouser Jackson dans Les Sims, ça ne compte pas, même avec une très belle cérémonie.",
+      "en": "The First Quarter Moon in your sign encourages you to make your dreams come true. But marrying Jackson in The Sims doesn't count, even with a beautiful wedding."
+    }
+  ],
+  "outro": {
+    "text": "✨ JACKYROSCOPE\nCosmic accuracy: questionable.\nJacky accuracy: 100%.\nFinancial advice: unavailable.",
+    "en": "✨ JACKYROSCOPE\nCosmic accuracy: questionable.\nJacky accuracy: 100%.\nFinancial advice: unavailable."
+  }
+}
