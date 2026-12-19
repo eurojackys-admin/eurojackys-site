@@ -24,7 +24,7 @@ import html
 import json
 import sys
 from community_map import render_community_map
-from navigation import MUSIC_ROUTES, SPOTIFY_ARTIST, Navigation
+from navigation import MUSIC_ROUTES, SPOTIFY_ARTIST, THROWBACK_ROUTES, Navigation
 from datetime import date
 import weekly_recap
 import jackyroscope
@@ -317,6 +317,7 @@ CATEGORIES = {
     "analysis": {"fr": "Analyses", "en": "Analysis"},
     "guides": {"fr": "Guides", "en": "Guides"},
     "archives": {"fr": "Archives", "en": "Archives"},
+    "throwback": {"fr": "Throwback Friday", "en": "Throwback Friday"},
 }
 FOOTER_TAGLINE = {
     "fr": "EuroJackys est une fanbase ind\u00e9pendante, g\u00e9r\u00e9e par des fans. Nous ne sommes affili\u00e9s ni \u00e0 Jackson Wang, ni \u00e0 Team Wang, ni \u00e0 aucun de leurs partenaires.",
@@ -510,6 +511,9 @@ def gen_article_pages(articles):
             is_recap = art["category"] == "recaps"
             listing = "/%s/articles/" % lang
             listing_label = "Articles & R\u00e9caps" if lang == "fr" else "Articles & Recaps"
+            is_throwback = art["category"] == "throwback"
+            if is_throwback:
+                listing, listing_label = THROWBACK_ROUTES[lang], "Throwback Friday"
             if is_recap:
                 listing, listing_label = weekly_recap.ROUTES[lang], "Weekly Recap"
                 date_disp = weekly_recap.period(art["iso"], lang, {"fr": date_fr, "en": date_en})
@@ -562,6 +566,10 @@ def gen_article_pages(articles):
                             % (esca(art["external"]), esc(label)))
 
             back = "\u2190 Tous les articles" if lang == "fr" else "\u2190 All articles"
+            if is_throwback:
+                back = "← Archives Throwback Friday" if lang == "fr" else "← Throwback Friday archive"
+                if not cover_html:
+                    cover_html = '<div class="eyebrow" style="border-block:1px solid var(--line);padding:12px 0">EUROJACKYS · THROWBACK FRIDAY</div>'
             about_href = "/fr/a-propos/" if lang == "fr" else "/en/about/"
             about_label = ("\u00c0 propos d'EuroJackys" if lang == "fr"
                            else "About EuroJackys")
@@ -699,6 +707,23 @@ def gen_recap_archives(articles):
             lang, head, path, body, weekly_recap.ROUTES["en" if fr else "fr"]))
 
 
+def gen_throwback_archives(articles):
+    editions = [a for a in articles if a["category"] == "throwback"]
+    if not editions:
+        return
+    for lang, path in THROWBACK_ROUTES.items():
+        other = "en" if lang == "fr" else "fr"
+        label = "Throwback Friday"
+        desc = ("Les histoires derrière les moments marquants de Jackson Wang."
+                if lang == "fr" else "The stories behind memorable Jackson Wang moments.")
+        head = head_block(lang, label + " | EuroJackys", desc, SITE + path,
+                          SITE + THROWBACK_ROUTES["fr"], SITE + THROWBACK_ROUTES["en"])
+        body = (f'<div class="eyebrow">EUROJACKYS</div><h1>{label}</h1>'
+                f'<p class="lead">{desc}</p><div class="article-listing recap-archive">'
+                + "".join(archive_card(a, lang) for a in editions) + "</div>")
+        write_page(path + "index.html", page_shell(lang, head, path, body, THROWBACK_ROUTES[other]))
+
+
 def latest_recap_html(articles):
     recaps = weekly_recap.editions(articles)
     if not recaps:
@@ -743,6 +768,10 @@ def gen_sitemap(articles, jacky_editions=()):
     if recaps:
         updated = (recaps[0]["iso"] or TODAY)[:10]
         entries.extend((SITE + path, updated, "0.7") for path in weekly_recap.ROUTES.values())
+    latest_throwback = next((a for a in articles if a["category"] == "throwback"), None)
+    if latest_throwback:
+        entries.extend((SITE + path, (latest_throwback["iso"] or TODAY)[:10], "0.7")
+                       for path in THROWBACK_ROUTES.values())
     for art in articles:
         lastmod = (art["iso"] or TODAY)[:10]
         entries.append((art["url_fr"], lastmod, "0.7"))
@@ -1067,9 +1096,15 @@ def build_index(articles, jacky_editions=()):
                 for lang, label in (("fr", "Lire l’édition"), ("en", "Read the edition")))
             cards.append('<div class="project-card">%s%s</div>' % (inner, links))
         elif p["_file"] == "throwback-friday.yml":
-            title = bi("Voir sur Instagram", "View on Instagram")
-            more = ('<a class="ext-link" href="%s" target="_blank" rel="noopener">%s</a>'
-                    % (esca(link), title)) if link else ""
+            if "throwback" in site_navigation.categories:
+                more = "".join(
+                    '<a class="ext-link" data-lang="%s" href="%s">%s</a>' %
+                    (lang, THROWBACK_ROUTES[lang], label)
+                    for lang, label in (("fr", "Voir les éditions"), ("en", "Browse the editions")))
+            else:
+                title = bi("Voir sur Instagram", "View on Instagram")
+                more = ('<a class="ext-link" href="%s" target="_blank" rel="noopener">%s</a>'
+                        % (esca(link), title)) if link else ""
             cards.append('<div class="project-card" id="throwback-friday">%s%s</div>' % (inner, more))
         elif link:
             cards.append('<a class="project-card" href="%s" target="_blank" rel="noopener" '
@@ -1260,6 +1295,7 @@ def main():
     gen_article_pages(articles)
     gen_listing_pages(articles)
     gen_recap_archives(articles)
+    gen_throwback_archives(articles)
     gen_signup_pages()
     gen_thanks_pages()
     gen_music_pages(articles)

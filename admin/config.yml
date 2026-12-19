@@ -25,6 +25,7 @@ collections:
         options:
           - { label: "Actualités", value: "news" }
           - { label: "Weekly Recap", value: "recaps" }
+          - { label: "Throwback Friday", value: "throwback" }
           - { label: "Analyses", value: "analysis" }
           - { label: "Guides", value: "guides" }
           - { label: "Archives", value: "archives" }
