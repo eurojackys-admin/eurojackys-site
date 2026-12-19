@@ -3,6 +3,7 @@ from html import escape
 from urllib.parse import urlsplit
 from weekly_recap import ROUTES as RECAP_ROUTES
 
+THROWBACK_ROUTES = {lang: "/%s/throwback-friday/" % lang for lang in ("fr", "en")}
 MUSIC_ROUTES = {"fr": "/fr/musique/", "en": "/en/music/"}
 SPOTIFY_ARTIST = "https://open.spotify.com/artist/1kfWoWgCugPkyxQP8lkRlY"
 
@@ -70,6 +71,8 @@ class Navigation:
             slug = ARTICLES[key.split(":", 1)[1]]
             return listing + slug + "/" if slug in self.slugs else None
         if key == "throwback":
+            if "throwback" in self.categories:
+                return THROWBACK_ROUTES[lang]
             return self.routes["projects"][lang] + "#throwback-friday" if "throwback-friday" in self.projects else None
         if key == "jackyroscope":
             return self.routes["fun"][lang] + "#jackyroscope" if "jackyroscope" in self.projects else None
