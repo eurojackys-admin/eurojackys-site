@@ -10,7 +10,7 @@ body_en: |-
 
   ### The video: two kinds of regret
 
-  The single came out on **December 17, 2020**. Jackson and JJ Lin composed the ballad, with lyrics by Lin Yifeng, and co-produced it with BOYTOY. Mandarin verses give way to an English chorus. In the video, released the following day, a bus ride connects two stories: one about a choice you wish you could undo, the other about a chance you wish you’d taken. [Listen to the single](https://music.apple.com/us/album/%E9%81%8E-single/1544425146) · [Watch the official video on YouTube](https://www.youtube.com/watch?v=YqLwJZoV8DY) · [Credits](https://www.luputa.studio/mv)
+  The single came out on **December 17, 2020**. Jackson and JJ Lin composed the ballad, with lyrics by Lin Yifeng, and co-produced it with BOYTOY. Mandarin verses give way to an English chorus. In the video, released the following day, a bus ride connects two stories: one about a choice you wish you could undo, the other about a chance you wish you’d taken. [Listen on Spotify](https://open.spotify.com/track/1lrafepXruMZB5qHCNqy88) · [Watch the official video on Apple Music](https://music.apple.com/ch/music-video/shouldve-let-go/1606693912) · [Credits](https://www.luputa.studio/mv)
 
   ### Two years later, onstage
 
@@ -22,7 +22,7 @@ Le 18 décembre 2022, le public de Kuala Lumpur est venu voir JJ Lin. Il ne sait
 
 ### Le clip : deux façons de regretter
 
-Le single sort le **17 décembre 2020**. Jackson et JJ Lin composent la ballade sur des paroles de Lin Yifeng et la coproduisent avec BOYTOY. Les couplets en mandarin laissent place à un refrain en anglais. Dans le clip, sorti le lendemain, un bus relie deux histoires : celle d’un choix qu’on voudrait pouvoir défaire et celle d’une occasion qu’on regrette de ne pas avoir saisie. [Écouter le single](https://music.apple.com/us/album/%E9%81%8E-single/1544425146) · [Voir le clip officiel sur YouTube](https://www.youtube.com/watch?v=YqLwJZoV8DY) · [Crédits](https://www.luputa.studio/mv)
+Le single sort le **17 décembre 2020**. Jackson et JJ Lin composent la ballade sur des paroles de Lin Yifeng et la coproduisent avec BOYTOY. Les couplets en mandarin laissent place à un refrain en anglais. Dans le clip, sorti le lendemain, un bus relie deux histoires : celle d’un choix qu’on voudrait pouvoir défaire et celle d’une occasion qu’on regrette de ne pas avoir saisie. [Écouter sur Spotify](https://open.spotify.com/track/1lrafepXruMZB5qHCNqy88) · [Voir le clip officiel sur Apple Music](https://music.apple.com/ch/music-video/shouldve-let-go/1606693912) · [Crédits](https://www.luputa.studio/mv)
 
 ### Deux ans plus tard, sur scène
 
