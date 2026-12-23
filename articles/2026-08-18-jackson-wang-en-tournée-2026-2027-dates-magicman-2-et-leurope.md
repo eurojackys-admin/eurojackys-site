@@ -66,7 +66,7 @@ body_en: >-
   Xiamen	     16-17 January 2027	          Phoenix Gymnasium, Xiamen Olympic Centre
 
 
-  **Dates to be confirmed:** Shenzhen — 30–31 January 2027 — Shenzhen Universiade Center Gymnasium. Awaiting official confirmation of the dates.
+  Shenzhen — 30 January 2027 — Shenzhen Universiade Center Gymnasium. The 30 January show has been announced; no second show on 31 January has been announced. Tickets go on sale on 25 December 2026 at 13:30 China time (06:30 CET). [Official Damai listing](https://detail.damai.cn/item.htm?id=1097677908561).
 
 
   These dates come from permit filings with Chinese provincial authorities and announcements relayed through official channels. Ticketing and pricing are announced city by city, often late.
@@ -115,7 +115,7 @@ Canton	        26-27 décembre 2026	            Guangzhou Gymnasium, hall 1
 Suzhou — 9–10 janvier 2027 — Suzhou Olympic Sports Centre Gymnasium
 Xiamen            16-17 janvier 2027	                   Phoenix Gymnasium, Xiamen Olympic  
 
-**Dates à confirmer :** Shenzhen — 30–31 janvier 2027 — Shenzhen Universiade Center Gymnasium. En attente d’une annonce officielle pour ces dates.
+Shenzhen — 30 janvier 2027 — Shenzhen Universiade Center Gymnasium (深圳大运中心体育馆). Le concert du 30 janvier a été annoncé ; aucune deuxième date le 31 janvier n’a été annoncée. Ouverture de la billetterie le 25 décembre 2026 à 13 h 30 en Chine (6 h 30 en Suisse et en France métropolitaine). [Billetterie officielle Damai](https://detail.damai.cn/item.htm?id=1097677908561).
 
 
 
