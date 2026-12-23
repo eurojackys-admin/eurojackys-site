@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "titre": "The Jackyroscope",
+  "debut": "2026-12-23",
+  "fin": "2026-12-29",
+  "intro": {
+    "fr": "Une pleine Lune en Cancer pour le réveillon, Mercure qui rejoint le Capricorne et deux concerts prévus à Guangzhou. Entre émotions, obligations familiales et notifications, les Jackys vont devoir maîtriser l'art du multitâche festif.",
+    "en": "A Cancer Full Moon on Christmas Eve, Mercury entering Capricorn and two scheduled concerts in Guangzhou. Between emotions, family commitments and notifications, Jackys will need to master the art of festive multitasking."
+  },
+  "signs": [
+    {
+      "sign": "BÉLIER / ARIES",
+      "fr": "Neptune dans ton signe brouille la frontière entre rêve et réalité. Tu as demandé Jackson pour Noël. Précise quand même au Père Noël que tu ne parlais pas d'un calendrier.",
+      "en": "Neptune in your sign blurs the line between dreams and reality. You've asked for Jackson for Christmas. You might want to clarify to Santa that you didn't mean a calendar."
+    },
+    {
+      "sign": "TAUREAU / TAURUS",
+      "fr": "Vénus en Scorpion, ton signe opposé, bouscule tes habitudes. Tu avais promis un Noël sans téléphone à table. Heureusement, personne n'a mentionné la montre connectée.",
+      "en": "Venus in Scorpio, your opposite sign, shakes up your routines. You promised a phone-free Christmas dinner. Fortunately, nobody mentioned smartwatches."
+    },
+    {
+      "sign": "GÉMEAUX / GEMINI",
+      "fr": "Le trigone Mercure-Jupiter stimule ta créativité verbale. Tu vas devoir expliquer à ta famille pourquoi tu connais mieux la programmation des concerts en Chine que les horaires du repas de Noël.",
+      "en": "The Mercury-Jupiter trine boosts your verbal creativity. You'll need to explain to your family why you know China's concert schedule better than the timing of Christmas dinner."
+    },
+    {
+      "sign": "CANCER / CANCER",
+      "fr": "La pleine Lune dans ton signe amplifie tes émotions. Une vidéo de Jackson sur Thank You entre le fromage et la bûche, et voilà toute la famille qui te demande ce qui ne va pas.",
+      "en": "The Full Moon in your sign amplifies your emotions. One video of Jackson performing Thank You between the cheese course and dessert, and the entire family is asking what's wrong."
+    },
+    {
+      "sign": "LION / LEO",
+      "fr": "La Lune rejoint ton signe ce week-end et réveille ton âme de superstar. Ton salon devient Guangzhou, ta télécommande devient un micro et tes voisins deviennent un public non consentant.",
+      "en": "The Moon enters your sign this weekend and awakens your inner superstar. Your living room becomes Guangzhou, your remote becomes a microphone, and your neighbours become an unwilling audience."
+    },
+    {
+      "sign": "VIERGE / VIRGO",
+      "fr": "Mars dans ton signe stimule ta productivité. Tu profites des vacances pour trier tes photos de Jackson. Après deux heures, tu en as supprimé trois et téléchargé quarante-sept.",
+      "en": "Mars in your sign boosts your productivity. You're using the holidays to organise your Jackson photos. Two hours later, you've deleted three and downloaded forty-seven."
+    },
+    {
+      "sign": "BALANCE / LIBRA",
+      "fr": "Vénus en Scorpion complique tes choix. Tu voulais porter une jolie tenue pour Noël, mais ton pyjama TEAM WANG te semble soudain parfaitement adapté à toutes les occasions.",
+      "en": "Venus in Scorpio complicates your choices. You wanted to wear something elegant for Christmas, but your TEAM WANG pyjamas suddenly seem perfectly appropriate for every occasion."
+    },
+    {
+      "sign": "SCORPION / SCORPIO",
+      "fr": "Vénus dans ton signe intensifie ton magnétisme. Quelqu'un te demande si tu as rencontré quelqu'un cette année. Techniquement, tu as croisé le regard de Jackson à travers ton écran.",
+      "en": "Venus in your sign intensifies your magnetism. Someone asks if you've met anyone this year. Technically, you've made eye contact with Jackson through your screen."
+    },
+    {
+      "sign": "SAGITTAIRE / SAGITTARIUS",
+      "fr": "Mercure quitte ton signe le 25 décembre et t'invite à devenir raisonnable. Tu regardes quand même les vols pour Guangzhou, juste pour vérifier que les avions existent toujours.",
+      "en": "Mercury leaves your sign on December 25 and encourages you to be sensible. You're still checking flights to Guangzhou, just to make sure planes still exist."
+    },
+    {
+      "sign": "CAPRICORNE / CAPRICORN",
+      "fr": "Le Soleil et bientôt Mercure dans ton signe encouragent les bonnes résolutions. Tu prépares ta liste pour 2027 : économiser, dormir davantage et arrêter les achats impulsifs. Les achats TEAM WANG ne comptent pas dans le budget.",
+      "en": "The Sun and soon Mercury in your sign encourage good resolutions. Your 2027 list includes saving money, sleeping more and stopping impulse purchases. TEAM WANG purchases don't count towards your budget."
+    },
+    {
+      "sign": "VERSEAU / AQUARIUS",
+      "fr": "Pluton dans ton signe nourrit ton esprit indépendant. Tu refuses les traditions imposées et proposes de remplacer les chants de Noël par GBAD. Le repas de famille prend une tournure intéressante.",
+      "en": "Pluto in your sign fuels your independent spirit. You reject imposed traditions and suggest replacing Christmas carols with GBAD. Family dinner takes an interesting turn."
+    },
+    {
+      "sign": "POISSONS / PISCES",
+      "fr": "Le carré Soleil-Neptune stimule ton imagination. Tu regardes une comédie romantique de Noël et remplaces mentalement l'acteur principal par Jackson. Le scénario vient mystérieusement de gagner trois étoiles.",
+      "en": "The Sun-Neptune square fuels your imagination. You're watching a Christmas romcom and mentally replacing the leading actor with Jackson. The movie has mysteriously gained three stars."
+    }
+  ],
+  "signes": [
+    {
+      "nom": "BÉLIER / ARIES",
+      "emoji": "♈",
+      "fr": "Neptune dans ton signe brouille la frontière entre rêve et réalité. Tu as demandé Jackson pour Noël. Précise quand même au Père Noël que tu ne parlais pas d'un calendrier.",
+      "en": "Neptune in your sign blurs the line between dreams and reality. You've asked for Jackson for Christmas. You might want to clarify to Santa that you didn't mean a calendar."
+    },
+    {
+      "nom": "TAUREAU / TAURUS",
+      "emoji": "♉",
+      "fr": "Vénus en Scorpion, ton signe opposé, bouscule tes habitudes. Tu avais promis un Noël sans téléphone à table. Heureusement, personne n'a mentionné la montre connectée.",
+      "en": "Venus in Scorpio, your opposite sign, shakes up your routines. You promised a phone-free Christmas dinner. Fortunately, nobody mentioned smartwatches."
+    },
+    {
+      "nom": "GÉMEAUX / GEMINI",
+      "emoji": "♊",
+      "fr": "Le trigone Mercure-Jupiter stimule ta créativité verbale. Tu vas devoir expliquer à ta famille pourquoi tu connais mieux la programmation des concerts en Chine que les horaires du repas de Noël.",
+      "en": "The Mercury-Jupiter trine boosts your verbal creativity. You'll need to explain to your family why you know China's concert schedule better than the timing of Christmas dinner."
+    },
+    {
+      "nom": "CANCER / CANCER",
+      "emoji": "♋",
+      "fr": "La pleine Lune dans ton signe amplifie tes émotions. Une vidéo de Jackson sur Thank You entre le fromage et la bûche, et voilà toute la famille qui te demande ce qui ne va pas.",
+      "en": "The Full Moon in your sign amplifies your emotions. One video of Jackson performing Thank You between the cheese course and dessert, and the entire family is asking what's wrong."
+    },
+    {
+      "nom": "LION / LEO",
+      "emoji": "♌",
+      "fr": "La Lune rejoint ton signe ce week-end et réveille ton âme de superstar. Ton salon devient Guangzhou, ta télécommande devient un micro et tes voisins deviennent un public non consentant.",
+      "en": "The Moon enters your sign this weekend and awakens your inner superstar. Your living room becomes Guangzhou, your remote becomes a microphone, and your neighbours become an unwilling audience."
+    },
+    {
+      "nom": "VIERGE / VIRGO",
+      "emoji": "♍",
+      "fr": "Mars dans ton signe stimule ta productivité. Tu profites des vacances pour trier tes photos de Jackson. Après deux heures, tu en as supprimé trois et téléchargé quarante-sept.",
+      "en": "Mars in your sign boosts your productivity. You're using the holidays to organise your Jackson photos. Two hours later, you've deleted three and downloaded forty-seven."
+    },
+    {
+      "nom": "BALANCE / LIBRA",
+      "emoji": "♎",
+      "fr": "Vénus en Scorpion complique tes choix. Tu voulais porter une jolie tenue pour Noël, mais ton pyjama TEAM WANG te semble soudain parfaitement adapté à toutes les occasions.",
+      "en": "Venus in Scorpio complicates your choices. You wanted to wear something elegant for Christmas, but your TEAM WANG pyjamas suddenly seem perfectly appropriate for every occasion."
+    },
+    {
+      "nom": "SCORPION / SCORPIO",
+      "emoji": "♏",
+      "fr": "Vénus dans ton signe intensifie ton magnétisme. Quelqu'un te demande si tu as rencontré quelqu'un cette année. Techniquement, tu as croisé le regard de Jackson à travers ton écran.",
+      "en": "Venus in your sign intensifies your magnetism. Someone asks if you've met anyone this year. Technically, you've made eye contact with Jackson through your screen."
+    },
+    {
+      "nom": "SAGITTAIRE / SAGITTARIUS",
+      "emoji": "♐",
+      "fr": "Mercure quitte ton signe le 25 décembre et t'invite à devenir raisonnable. Tu regardes quand même les vols pour Guangzhou, juste pour vérifier que les avions existent toujours.",
+      "en": "Mercury leaves your sign on December 25 and encourages you to be sensible. You're still checking flights to Guangzhou, just to make sure planes still exist."
+    },
+    {
+      "nom": "CAPRICORNE / CAPRICORN",
+      "emoji": "♑",
+      "fr": "Le Soleil et bientôt Mercure dans ton signe encouragent les bonnes résolutions. Tu prépares ta liste pour 2027 : économiser, dormir davantage et arrêter les achats impulsifs. Les achats TEAM WANG ne comptent pas dans le budget.",
+      "en": "The Sun and soon Mercury in your sign encourage good resolutions. Your 2027 list includes saving money, sleeping more and stopping impulse purchases. TEAM WANG purchases don't count towards your budget."
+    },
+    {
+      "nom": "VERSEAU / AQUARIUS",
+      "emoji": "♒",
+      "fr": "Pluton dans ton signe nourrit ton esprit indépendant. Tu refuses les traditions imposées et proposes de remplacer les chants de Noël par GBAD. Le repas de famille prend une tournure intéressante.",
+      "en": "Pluto in your sign fuels your independent spirit. You reject imposed traditions and suggest replacing Christmas carols with GBAD. Family dinner takes an interesting turn."
+    },
+    {
+      "nom": "POISSONS / PISCES",
+      "emoji": "♓",
+      "fr": "Le carré Soleil-Neptune stimule ton imagination. Tu regardes une comédie romantique de Noël et remplaces mentalement l'acteur principal par Jackson. Le scénario vient mystérieusement de gagner trois étoiles.",
+      "en": "The Sun-Neptune square fuels your imagination. You're watching a Christmas romcom and mentally replacing the leading actor with Jackson. The movie has mysteriously gained three stars."
+    }
+  ],
+  "outro": {
+    "text": "✨ JACKYROSCOPE\nCosmic accuracy: questionable.\nJacky accuracy: 100%.\nFinancial advice: unavailable.",
+    "en": "✨ JACKYROSCOPE\nCosmic accuracy: questionable.\nJacky accuracy: 100%.\nFinancial advice: unavailable."
+  }
+}
