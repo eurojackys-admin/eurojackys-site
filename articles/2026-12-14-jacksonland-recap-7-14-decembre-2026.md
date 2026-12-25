@@ -29,7 +29,7 @@ body_en: |-
 
   Beyond ticket refunds, fans travelling from outside Chengdu can also claim eligible travel and hotel expenses.
 
-  Don’t forget to submit your documents by December 20, 11:59 PM (Beijing time).
+  The original deadline was December 20, 11:59 PM (Beijing time). **25 December update:** iMe announced a final reopening from December 26 to 28, until 11:59 PM in Beijing. [Updated details](https://eurojackys.com/en/articles/chengdu-remboursements-jackson-wang/).
 
   Source: [iMe’s official notice on travel and hotel reimbursements](https://www.sina.cn/news/detail/5375996275458571.html)
 
@@ -78,7 +78,7 @@ Source : [Communiqué de TEAM WANG Records, reproduit par The Paper](https://www
 
 En plus du remboursement des billets, les fans venus de l’extérieur de Chengdu peuvent demander le remboursement des frais de transport et d’hôtel éligibles.
 
-Pensez à envoyer vos justificatifs avant le 20 décembre à 23 h 59 (heure de Pékin).
+La date limite initiale était le 20 décembre à 23 h 59 (heure de Pékin). **Mise à jour du 25 décembre :** iMe annonce une dernière réouverture du 26 au 28 décembre, jusqu’à 23 h 59 à Pékin. [Détails actualisés](https://eurojackys.com/fr/articles/chengdu-remboursements-jackson-wang/).
 
 Source : [Avis officiel d’iMe sur les remboursements du transport et de l’hôtel](https://www.sina.cn/news/detail/5375996275458571.html)
 
