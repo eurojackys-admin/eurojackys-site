@@ -11,7 +11,7 @@ body_en: |-
 
   The cost of a cancelled concert goes beyond the price of a ticket. In Chengdu, TEAM WANG records and promoter iMe Entertainment announced compensation for eligible travel and accommodation expenses. This response deserves recognition, especially because this is not always the case in the live entertainment industry.
 
-  > **Published deadline: 20 December 2026 at 4:59 pm CET (11:59 pm Beijing time).** This deadline applies only to travel and accommodation claims. Concert tickets are refunded automatically. Claims are submitted online, with travel receipts, from iMe’s official announcement (in Chinese). We could not confirm whether it can be used from abroad: if you are affected, do not wait. [Official iMe procedure](https://sina.cn/news/detail/5375996275458571.html).
+  > **25 December 2026 update: final reopening announced for 26–28 December, until 3:59 pm UTC (11:59 pm Beijing time).** According to iMe Entertainment, whose message was relayed by the official Chinese fan association, eligible travel and accommodation claims for the cancelled 12 December show, including submission of missing documents, can be filed again during this period. Automatic ticket refunds are unchanged. The original announcement contains the procedure (in Chinese). We have not verified whether the form is accessible from abroad. [25 December repost](https://www.sina.cn/media/7298073958) · [Original iMe procedure](https://sina.cn/news/detail/5375996275458571.html).
 
   ## A show that never took place
 
@@ -68,7 +68,7 @@ body_en: |-
 
 Une annulation de concert ne s'arrête pas au prix d'un billet. À Chengdu, TEAM WANG records et l’organisateur iMe Entertainment ont annoncé une prise en charge des frais de déplacement et d’hébergement éligibles. Une démarche qui mérite d'être saluée, d'autant que ce n'est pas toujours le cas dans le monde du spectacle.
 
-> **Date limite annoncée : 20 décembre 2026 à 16 h 59 en Suisse (23 h 59 à Pékin).** Cette échéance concerne uniquement les demandes pour les frais de déplacement et d’hébergement. Le billet est remboursé automatiquement. La demande se fait en ligne, avec justificatifs de voyage, depuis l’annonce officielle d’iMe (en chinois). Nous n’avons pas pu confirmer si elle est accessible depuis l’étranger : si vous êtes concerné·e, ne tardez pas. [Procédure officielle iMe](https://sina.cn/news/detail/5375996275458571.html).
+> **Mise à jour du 25 décembre 2026 : dernière réouverture annoncée du 26 au 28 décembre, jusqu’à 16 h 59 en Suisse (23 h 59 à Pékin).** Selon iMe Entertainment, dont le message a été relayé par la fanbase chinoise officielle, les demandes de compensation pour les frais éligibles de déplacement et d’hébergement liés au concert annulé du 12 décembre, ainsi que l’envoi de justificatifs manquants, seront de nouveau possibles pendant cette période. Le remboursement automatique des billets ne change pas. L’annonce initiale contient la procédure (en chinois). Nous n’avons pas pu vérifier l’accès au formulaire depuis l’étranger. [Annonce relayée le 25 décembre](https://www.sina.cn/media/7298073958) · [Procédure initiale d’iMe](https://sina.cn/news/detail/5375996275458571.html).
 
 ## Un concert qui n'a pas eu lieu
 
