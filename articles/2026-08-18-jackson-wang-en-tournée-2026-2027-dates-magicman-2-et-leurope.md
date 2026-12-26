@@ -66,7 +66,7 @@ body_en: >-
   Xiamen	     16-17 January 2027	          Phoenix Gymnasium, Xiamen Olympic Centre
 
 
-  Shenzhen — 30 January 2027 — Shenzhen Universiade Center Gymnasium. The 30 January show has been announced; no second show on 31 January has been announced. Tickets go on sale on 25 December 2026 at 13:30 China time (06:30 CET). [Official Damai listing](https://detail.damai.cn/item.htm?id=1097677908561).
+  Shenzhen — 30–31 January 2027 — Shenzhen Universiade Center Gymnasium. A second show was announced on 26 December. Tickets for 30 January went on sale on 25 December at 13:30 China time (06:30 CET): [official Damai listing for 30 January](https://detail.damai.cn/item.htm?id=1097677908561). Tickets for 31 January go on sale on Monday, 28 December at 13:30 China time (06:30 CET): [Damai announcement for the added show](https://www.sina.cn/news/detail/5380373672626824.html). [TEAM WANG Records announcement](https://sina.cn/news/detail/5380344702570926.html).
 
 
   These dates come from permit filings with Chinese provincial authorities and announcements relayed through official channels. Ticketing and pricing are announced city by city, often late.
@@ -115,7 +115,7 @@ Canton	        26-27 décembre 2026	            Guangzhou Gymnasium, hall 1
 Suzhou — 9–10 janvier 2027 — Suzhou Olympic Sports Centre Gymnasium
 Xiamen            16-17 janvier 2027	                   Phoenix Gymnasium, Xiamen Olympic  
 
-Shenzhen — 30 janvier 2027 — Shenzhen Universiade Center Gymnasium (深圳大运中心体育馆). Le concert du 30 janvier a été annoncé ; aucune deuxième date le 31 janvier n’a été annoncée. Ouverture de la billetterie le 25 décembre 2026 à 13 h 30 en Chine (6 h 30 en Suisse et en France métropolitaine). [Billetterie officielle Damai](https://detail.damai.cn/item.htm?id=1097677908561).
+Shenzhen — 30–31 janvier 2027 — Shenzhen Universiade Center Gymnasium (深圳大运中心体育馆). Une deuxième date a été annoncée le 26 décembre. Billetterie du 30 janvier ouverte le 25 décembre à 13 h 30 en Chine (6 h 30 en Suisse et en France métropolitaine) : [fiche officielle Damai du 30 janvier](https://detail.damai.cn/item.htm?id=1097677908561). Billetterie du 31 janvier : lundi 28 décembre à 13 h 30 en Chine (6 h 30 en Suisse et en France métropolitaine) : [annonce Damai pour la date supplémentaire](https://www.sina.cn/news/detail/5380373672626824.html). [Annonce TEAM WANG Records](https://sina.cn/news/detail/5380344702570926.html).
 
 
 
