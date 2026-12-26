@@ -1045,7 +1045,7 @@ CONTACT_TEXT = {
 def contact_form_html(lang):
     """A separate static Netlify form for each language, compatible with all-form notifications."""
     text = CONTACT_TEXT[lang]
-    return """<form name="contact-{lang}" method="POST" action="{thanks}" data-netlify="true" data-netlify-honeypot="bot-field" class="ej-form">
+    return """<form name="contact-{lang}" method="POST" action="{action}" data-netlify="true" data-netlify-honeypot="bot-field" class="ej-form">
 <input type="hidden" name="form-name" value="contact-{lang}">
 <p class="ej-hp" aria-hidden="true"><label>{honeypot} <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 <div class="ej-row"><label for="contact-name">{name}</label>
@@ -1056,7 +1056,7 @@ def contact_form_html(lang):
 <textarea id="contact-message" name="message" rows="6" maxlength="4000" required></textarea></div>
 <p class="ej-privacy">{privacy}</p>
 <button type="submit" class="btn ej-submit">{submit}</button>
-</form>""".format(lang=lang, thanks=CONTACT_THANKS_PATHS[lang],
+</form>""".format(lang=lang, action=CONTACT_THANKS_PATHS[lang],
                   **{key: esc(value) for key, value in text.items()})
 
 
