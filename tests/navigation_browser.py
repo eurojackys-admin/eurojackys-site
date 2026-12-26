@@ -146,6 +146,35 @@ def workflows(page, host):
     print("Articles et filtres FR/EN, anciennes ancres, formulaires sans envoi et parcours quiz vérifiés.")
 
 
+
+def contact_forms(page, host):
+    for width in (320, 390, 768, 1440):
+        page.set_viewport_size({"width": width, "height": 850})
+        for lang, path, thank in (("fr", "/fr/communaute/", "/fr/contact/merci/"),
+                                  ("en", "/en/community/", "/en/contact/thanks/")):
+            go(page, host + path + "#contact")
+            form = page.locator(f'form[name="contact-{lang}"]')
+            expect(form).to_be_visible()
+            expect(form).to_have_attribute("action", thank)
+            expect(form.locator('[name="bot-field"]')).not_to_be_focused()
+            assert not form.evaluate("(form) => form.checkValidity()")
+            form.get_by_role("textbox", name="Ton adresse e-mail" if lang == "fr" else "Your email address").fill("preview@example.invalid")
+            form.locator('textarea[name="message"]').fill("Bilingual contact form check, not submitted.")
+            assert form.evaluate("(form) => form.checkValidity()")
+            for field in (form.locator('[name="name"]'), form.locator('[name="email"]'),
+                          form.locator('[name="message"]'), form.get_by_role("button", name="Envoyer mon message" if lang == "fr" else "Send my message")):
+                expect(field).to_be_visible()
+                rect = field.bounding_box()
+                assert rect and rect["x"] >= -1 and rect["x"] + rect["width"] <= width + 1, (width, lang, rect)
+            no_overflow(page, (width, lang, "contact"))
+            # No submission is sent. The local/static confirmation route is checked separately.
+            go(page, host + thank)
+            expect(page.locator("main h1")).to_contain_text("Merci pour ton message" if lang == "fr" else "Thank you for your message")
+            page.locator('main .postnav a').click()
+            expect(page.locator('#contact form')).to_be_visible()
+    print("Contact FR/EN : champs, validation, quatre largeurs et confirmations vérifiés, sans envoi.")
+
+
 if __name__ == "__main__":
     host = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else None
     server = None
@@ -166,6 +195,7 @@ if __name__ == "__main__":
             menus(page, host)
             workflows(page, host)
             weekly_recap(page, host)
+            contact_forms(page, host)
             browser.close()
     finally:
         if server:
