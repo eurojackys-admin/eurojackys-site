@@ -796,14 +796,17 @@ def gen_sitemap(articles, jacky_editions=()):
 
 SIGNUP_PATHS = {"fr": "/fr/inscription/", "en": "/en/signup/"}
 THANKS_PATHS = {"fr": "/fr/merci/", "en": "/en/thanks/"}
+CONTACT_THANKS_PATHS = {"fr": "/fr/contact/merci/", "en": "/en/contact/thanks/"}
 
 FORM_CSS = """
 .ej-form{margin:8px 0 0;}
 .ej-hp{position:absolute;left:-9999px;}
 .ej-row{margin-bottom:18px;display:flex;flex-direction:column;}
 .ej-row label{font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:7px;}
-.ej-row input,.ej-row select{padding:12px 14px;background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);color:var(--cream);font-family:Georgia,'Times New Roman',serif;font-size:16px;}
-.ej-row input:focus-visible,.ej-row select:focus-visible,.ej-submit:focus-visible,.ej-check input:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.ej-row input,.ej-row select,.ej-row textarea{padding:12px 14px;background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);color:var(--cream);font-family:Georgia,'Times New Roman',serif;font-size:16px;}
+.ej-row input:focus-visible,.ej-row select:focus-visible,.ej-row textarea:focus-visible,.ej-submit:focus-visible,.ej-check input:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.ej-row textarea{min-height:144px;resize:vertical;width:100%;box-sizing:border-box;}
+.ej-row input{min-width:0;}
 .ej-grid{display:grid;grid-template-columns:1fr 2fr;gap:18px;}
 .ej-help{margin-top:6px;font-size:13px;color:var(--muted);}
 .ej-check{display:flex;gap:11px;align-items:flex-start;margin-bottom:14px;}
@@ -1007,6 +1010,71 @@ def gen_thanks_pages():
                               alt_url=THANKS_PATHS["en" if lang == "fr" else "fr"]))
 
 
+CONTACT_TEXT = {
+    "fr": {
+        "title": "Nous contacter",
+        "intro": "Une question, une idée de projet ou une suggestion ? Écris-nous directement ici.",
+        "name": "Prénom ou pseudo (facultatif)",
+        "email": "Ton adresse e-mail",
+        "message": "Ton message",
+        "privacy": "Ton adresse e-mail et ton message sont utilisés uniquement pour traiter ta demande. Évite d’y indiquer des informations sensibles.",
+        "submit": "Envoyer mon message",
+        "social": "Retrouve-nous aussi sur les réseaux sociaux.",
+        "honeypot": "Laisse ce champ vide",
+        "thanks": "Merci pour ton message !",
+        "confirmation": "Ton message a bien été transmis à EuroJackys. Nous te répondrons dès que possible.",
+        "back": "Retour à la communauté",
+    },
+    "en": {
+        "title": "Contact us",
+        "intro": "A question, a project idea or a suggestion? Send us a message right here.",
+        "name": "First name or nickname (optional)",
+        "email": "Your email address",
+        "message": "Your message",
+        "privacy": "Your email address and message are only used to handle your enquiry. Please avoid including sensitive information.",
+        "submit": "Send my message",
+        "social": "You can also find us on social media.",
+        "honeypot": "Leave this field empty",
+        "thanks": "Thank you for your message!",
+        "confirmation": "Your message has been sent to EuroJackys. We’ll get back to you as soon as possible.",
+        "back": "Back to the community",
+    },
+}
+
+
+def contact_form_html(lang):
+    """A separate static Netlify form for each language, compatible with all-form notifications."""
+    text = CONTACT_TEXT[lang]
+    return """<form name="contact-{lang}" method="POST" action="{thanks}" data-netlify="true" data-netlify-honeypot="bot-field" class="ej-form">
+<input type="hidden" name="form-name" value="contact-{lang}">
+<p class="ej-hp" aria-hidden="true"><label>{honeypot} <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<div class="ej-row"><label for="contact-name">{name}</label>
+<input id="contact-name" name="name" type="text" autocomplete="nickname" maxlength="120"></div>
+<div class="ej-row"><label for="contact-email">{email}</label>
+<input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+<div class="ej-row"><label for="contact-message">{message}</label>
+<textarea id="contact-message" name="message" rows="6" maxlength="4000" required></textarea></div>
+<p class="ej-privacy">{privacy}</p>
+<button type="submit" class="btn ej-submit">{submit}</button>
+</form>""".format(lang=lang, thanks=CONTACT_THANKS_PATHS[lang],
+                  **{key: esc(value) for key, value in text.items()})
+
+
+def gen_contact_thanks_pages():
+    """Keep contact acknowledgements separate from sticker sign-ups and out of the sitemap."""
+    for lang, path in CONTACT_THANKS_PATHS.items():
+        text = CONTACT_TEXT[lang]
+        other = "en" if lang == "fr" else "fr"
+        head = head_block(lang, text["thanks"] + " | EuroJackys", text["confirmation"], SITE + path,
+                          SITE + CONTACT_THANKS_PATHS["fr"], SITE + CONTACT_THANKS_PATHS["en"])
+        head += '\n<meta name="robots" content="noindex, follow">'
+        back = PORTAL_ROUTES["community"][lang] + "#contact"
+        body = ('<div class="eyebrow">EuroJackys</div><h1>%s</h1><p class="lead">%s</p>'
+                '<div class="postnav"><a href="%s">%s</a></div>') % (
+                    esc(text["thanks"]), esc(text["confirmation"]), esca(back), esc(text["back"]))
+        write_page(path + "index.html", page_shell(lang, head, path, body, CONTACT_THANKS_PATHS[other]))
+
+
 # ------------------------------------------------- index.html injection ---
 
 def inject(content, marker, inner):
@@ -1181,11 +1249,11 @@ def gen_portal_pages(sections, jacky_editions=()):
             title = names[key][0 if lang == "fr" else 1]
             if key == "community":
                 body = sections["map"] + sections["join"]
-                label = "Réseaux sociaux et contact" if lang == "fr" else "Socials and contact"
-                contact = ("Une question ? Écris-nous en message privé sur Instagram." if lang == "fr"
-                           else "Questions? Send us a direct message on Instagram.")
-                body += ('<div id="contact" class="fun-feature"><h2>%s</h2><p>%s</p>'
-                         '<div class="section-links">%s</div></div>') % (esc(label), esc(contact), social_links_html())
+                contact = CONTACT_TEXT[lang]
+                body += ('<div id="contact" class="fun-feature"><h2>%s</h2><p>%s</p>%s'
+                         '<p>%s</p><div class="section-links">%s</div></div>') % (
+                            esc(contact["title"]), esc(contact["intro"]), contact_form_html(lang),
+                            esc(contact["social"]), social_links_html())
             elif key == "fun":
                 label = "Quel Jacky es-tu ?" if lang == "fr" else "What kind of Jacky are you?"
                 detail = "Sept questions pour découvrir ton profil de fan. Sois honnête, on ne juge pas (si)." if lang == "fr" else "Seven questions to discover your fan profile. Be honest, no judgment (yes there is)."
@@ -1222,7 +1290,7 @@ def gen_portal_pages(sections, jacky_editions=()):
             head = head_block(lang, title + " | EuroJackys", title + " — EuroJackys, Jackson Wang.",
                               SITE + routes[lang], SITE + routes["fr"], SITE + routes["en"])
             if key == "community":
-                head += '<script src="/assets/community-map.js" defer></script>'
+                head += '<script src="/assets/community-map.js" defer></script>\n<style>%s</style>' % FORM_CSS
             body = '<div class="breadcrumb"><a href="/%s">%s</a></div><div class="eyebrow">EuroJackys</div><h1>%s</h1>%s' % (
                 "?lang=en" if lang == "en" else "", "Accueil" if lang == "fr" else "Home", esc(title), body)
             write_page(routes[lang] + "index.html", page_shell(lang, head, routes[lang], body, routes["en" if lang == "fr" else "fr"]))
@@ -1298,6 +1366,7 @@ def main():
     gen_throwback_archives(articles)
     gen_signup_pages()
     gen_thanks_pages()
+    gen_contact_thanks_pages()
     gen_music_pages(articles)
     gen_jackyroscope(jacky_editions)
     gen_sitemap(articles, jacky_editions)
