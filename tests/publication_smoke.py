@@ -1,4 +1,5 @@
 """Simulate saved CMS entries in an isolated build, never in live admin."""
+from html.parser import HTMLParser
 from pathlib import Path
 from shutil import copytree
 from subprocess import run
@@ -11,6 +12,62 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "controle-publication-eurojackys"
 SOURCE = "https://example.org/notice"
+
+
+
+class FormParser(HTMLParser):
+    def __init__(self, source):
+        super().__init__()
+        self.forms = {}
+        self.active = None
+        self.feed(source)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "form":
+            self.active = {"attrs": attrs, "fields": {}, "labels": set()}
+            self.forms[attrs.get("name")] = self.active
+        elif self.active is not None:
+            if tag in {"input", "textarea", "select"}:
+                self.active["fields"][attrs.get("name")] = (tag, attrs)
+            elif tag == "label":
+                self.active["labels"].add(attrs.get("for"))
+
+    def handle_endtag(self, tag):
+        if tag == "form":
+            self.active = None
+
+
+def check_contact(draft, lang, sitemap):
+    community = "communaute" if lang == "fr" else "community"
+    signup = "inscription" if lang == "fr" else "signup"
+    thanks = "merci" if lang == "fr" else "thanks"
+    action = f"/{lang}/contact/{thanks}/"
+    base = draft / lang
+    page = (base / community / "index.html").read_text()
+    assert 'id="contact"' in page
+    assert ("Envoyer mon message" if lang == "fr" else "Send my message") in page
+    expected = f"contact-{lang}"
+    form = FormParser(page).forms[expected]
+    assert form["attrs"]["method"] == "POST"
+    assert form["attrs"]["action"] == action
+    assert form["attrs"]["data-netlify"] == "true"
+    assert form["attrs"]["data-netlify-honeypot"] == "bot-field"
+    fields = form["fields"]
+    assert fields["form-name"][1]["value"] == expected
+    assert fields["bot-field"][1]["tabindex"] == "-1"
+    assert fields["email"][1]["type"] == "email" and "required" in fields["email"][1]
+    assert fields["message"][0] == "textarea" and "required" in fields["message"][1]
+    for name in ("name", "email", "message"):
+        assert fields[name][1]["id"] in form["labels"]
+    confirmation = (draft / action.lstrip("/") / "index.html").read_text()
+    assert 'name="robots" content="noindex, follow"' in confirmation
+    assert f'href="/{lang}/{community}/#contact"' in confirmation
+    assert action not in sitemap
+    original = FormParser((base / signup / "index.html").read_text()).forms[f"inscription-{lang}"]
+    assert original["attrs"]["action"] == f"/{lang}/{thanks}/"
+    assert original["attrs"]["data-netlify"] == "true"
+    assert "consentement" in original["fields"]
 
 
 def main():
@@ -59,6 +116,7 @@ def main():
             ("fr", "calendrier", "galerie", ("français", "Concert témoin FR", "Galerie témoin FR")),
             ("en", "calendar", "gallery", ("anglais", "Concert check EN", "Gallery check EN")),
         ):
+            check_contact(draft, lang, sitemap)
             base = draft / lang
             current = base / "articles" / NAME / "index.html"
             assert expected[0] in current.read_text(), current
@@ -82,7 +140,7 @@ def main():
             assert new_href in home and old_href not in home, lang
             assert f'href="/{lang}/weekly-recap/"' in home
         run([sys.executable, "tests/navigation_smoke.py"], cwd=draft, check=True, stdout=-1)
-    print("Admin : champs et collections vérifiés ; exemple de récap, calendrier et galerie reconstruit en FR/EN.")
+    print("Admin : champs et collections vérifiés ; exemple de récap, calendrier, galerie et formulaires vérifiés en FR/EN.")
 
 
 if __name__ == "__main__":
