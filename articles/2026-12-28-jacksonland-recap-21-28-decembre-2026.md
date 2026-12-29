@@ -35,7 +35,7 @@ body_en: |-
 
   In his handwritten Christmas letter, Jackson teased two to three albums and Chinese-language music for 2027. Our playlists are ready.
 
-  Read more: [Jackson’s handwritten letter](/en/articles/lettre-de-jackson-wang/)
+  Read more: [Jackson’s handwritten letter](https://eurojackys.com/en/articles/lettre-de-jackson-wang/)
 
   ![Jackson’s handwritten Christmas letter](/images/uploads/weekly-recap/2026-12-28/lettre.webp)
 
@@ -51,7 +51,7 @@ body_en: |-
 
   A second show has been added on 31 January 2027 at the Shenzhen Universiade Center Gymnasium. Tickets opened on 28 December at 6:30 a.m. Swiss time (1:30 p.m. China time). Jackys, did you make it?
 
-  Source: [Damai ticketing announcement](https://www.sina.cn/news/detail/5380373672626824.html) · [EuroJackys tour calendar](/en/calendar/)
+  Source: [Damai ticketing announcement](https://www.sina.cn/news/detail/5380373672626824.html) · [EuroJackys tour calendar](https://eurojackys.com/en/calendar/)
 
   ![Official MAGICMAN 2 Shenzhen 31 January 2027 poster](/images/uploads/weekly-recap/2026-12-28/shenzhen.webp)
 
@@ -101,7 +101,7 @@ Source : [La vidéo officielle WANG DAY sur Douyin](https://www.douyin.com/video
 
 Dans sa lettre manuscrite de Noël, Jackson a évoqué deux à trois albums et des chansons en chinois pour 2027. Nos playlists sont prêtes !
 
-À lire : [La lettre manuscrite de Jackson](/fr/articles/lettre-de-jackson-wang/)
+À lire : [La lettre manuscrite de Jackson](https://eurojackys.com/fr/articles/lettre-de-jackson-wang/)
 
 ![Lettre manuscrite de Noël de Jackson](/images/uploads/weekly-recap/2026-12-28/lettre.webp)
 
@@ -117,7 +117,7 @@ Sources : [TEAM WANG, première soirée](https://x.com/teamwangofcl/status/21371
 
 Un deuxième concert a été ajouté le 31 janvier 2027 au Shenzhen Universiade Center Gymnasium. La billetterie a ouvert le 28 décembre à 6 h 30, heure suisse (13 h 30 en Chine). Alors, les Jackys, vous avez réussi à avoir vos places ?
 
-Source : [L’annonce de la billetterie Damai](https://www.sina.cn/news/detail/5380373672626824.html) · [Calendrier de la tournée EuroJackys](/fr/calendrier/)
+Source : [L’annonce de la billetterie Damai](https://www.sina.cn/news/detail/5380373672626824.html) · [Calendrier de la tournée EuroJackys](https://eurojackys.com/fr/calendrier/)
 
 ![Affiche officielle du concert MAGICMAN 2 à Shenzhen du 31 janvier 2027](/images/uploads/weekly-recap/2026-12-28/shenzhen.webp)
 
