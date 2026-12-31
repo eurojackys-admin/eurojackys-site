@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "titre": "The Jackyroscope",
+  "debut": "2026-12-30",
+  "fin": "2027-01-05",
+  "intro": {
+    "fr": "Dernier quartier de Lune en Balance, Saturne qui nous rappelle à l'ordre et Jupiter toujours rétrograde. L'univers nous invite à commencer 2027 raisonnablement. Il sous-estime manifestement les Jackys.",
+    "en": "A Libra Last Quarter Moon, Saturn keeping us in check and Jupiter still retrograde. The universe wants us to start 2027 sensibly. It clearly underestimates Jackys."
+  },
+  "signs": [
+    {
+      "sign": "BÉLIER / ARIES",
+      "fr": "Le carré Soleil-Saturne met ta patience à l'épreuve. Le 1er janvier à 00h01, tu te demanderas déjà pourquoi le premier des trois albums de Jackson n'est toujours pas sorti.",
+      "en": "The Sun-Saturn square tests your patience. At 12:01 a.m. on January 1st, you'll already be wondering why the first of Jackson's three albums hasn't been released yet."
+    },
+    {
+      "sign": "TAUREAU / TAURUS",
+      "fr": "Vénus dans ton signe opposé te pousse à revoir tes priorités. Tu envisages de supprimer quelques abonnements pour économiser. Spotify bénéficie évidemment de l'immunité diplomatique.",
+      "en": "Venus in your opposite sign encourages you to reconsider your priorities. You're thinking about cancelling a few subscriptions to save money. Spotify obviously has diplomatic immunity."
+    },
+    {
+      "sign": "GÉMEAUX / GEMINI",
+      "fr": "La conjonction Soleil-Mercure stimule ta curiosité. Tu commences 2027 avec trois applications pour apprendre le chinois et la ferme intention de comprendre Jackson avant la fin de la décennie.",
+      "en": "The Sun-Mercury conjunction sparks your curiosity. You're starting 2027 with three Chinese-learning apps and every intention of understanding Jackson before the end of the decade."
+    },
+    {
+      "sign": "CANCER / CANCER",
+      "fr": "Le Soleil dans ton signe opposé t'invite à penser davantage à toi. Ta première bonne résolution concerne pourtant le sommeil de Jackson. On va reprendre depuis le début.",
+      "en": "The Sun in your opposite sign encourages you to focus more on yourself. Yet your first New Year's resolution is about Jackson getting enough sleep. Let's try that again."
+    },
+    {
+      "sign": "LION / LEO",
+      "fr": "Jupiter rétrograde dans ton signe t'invite à revoir tes ambitions. Tu voulais devenir une meilleure version de toi-même en 2027. Pour l'instant, tu as surtout changé ta photo de profil.",
+      "en": "Jupiter retrograde in your sign encourages you to reassess your ambitions. You wanted to become a better version of yourself in 2027. So far, you've mainly changed your profile picture."
+    },
+    {
+      "sign": "VIERGE / VIRGO",
+      "fr": "Le trigone Soleil-Mars stimule ton efficacité. Tu as déjà préparé un tableau Excel pour les éventuels concerts de 2027. Il contient tout, sauf les dates des concerts.",
+      "en": "The Sun-Mars trine boosts your efficiency. You've already created a spreadsheet for potential 2027 concerts. It contains everything except the concert dates."
+    },
+    {
+      "sign": "BALANCE / LIBRA",
+      "fr": "Le dernier quartier de Lune dans ton signe t'encourage à faire du tri. Tu hésites entre deux fonds d'écran de Jackson depuis décembre. L'année a changé, pas le problème.",
+      "en": "The Last Quarter Moon in your sign encourages you to declutter. You've been choosing between two Jackson wallpapers since December. The year has changed, but the problem hasn't."
+    },
+    {
+      "sign": "SCORPION / SCORPIO",
+      "fr": "Vénus dans ton signe intensifie tes passions. Tu avais décidé de commencer l'année dans le calme. Puis tu as remis Sex God dans tes écouteurs.",
+      "en": "Venus in your sign intensifies your passions. You'd decided to start the year peacefully. Then you put Sex God back on your headphones."
+    },
+    {
+      "sign": "SAGITTAIRE / SAGITTARIUS",
+      "fr": "La Lune traverse ton signe en début de semaine et réveille ton envie d'aventure. Pour toi, l'expression « voyage organisé » signifie acheter le billet de concert avant de chercher un hôtel.",
+      "en": "The Moon moves through your sign early in the week, awakening your adventurous spirit. To you, an organised trip means buying the concert ticket before looking for a hotel."
+    },
+    {
+      "sign": "CAPRICORNE / CAPRICORN",
+      "fr": "Le Soleil et Mercure dans ton signe favorisent la planification. Tu as établi ton budget annuel avec une catégorie « imprévus ». Curieusement, tous tes imprévus portent le même nom.",
+      "en": "The Sun and Mercury in your sign favour planning. You've created your annual budget with a category for unexpected expenses. Strangely, they all have the same name."
+    },
+    {
+      "sign": "VERSEAU / AQUARIUS",
+      "fr": "Pluton dans ton signe nourrit ton esprit révolutionnaire. Tu proposes que le 28 mars devienne un jour férié international. Tu ne comprends pas pourquoi les Nations unies n'y ont pas encore pensé.",
+      "en": "Pluto in your sign fuels your revolutionary spirit. You're proposing March 28 as an international public holiday. You can't understand why the United Nations hasn't thought of it yet."
+    },
+    {
+      "sign": "POISSONS / PISCES",
+      "fr": "Neptune en Bélier t'encourage à donner vie à tes rêves. Tu commences ton vision board 2027 avec une photo de Jackson. Il reste très peu de place pour les autres objectifs.",
+      "en": "Neptune in Aries encourages you to bring your dreams to life. You're starting your 2027 vision board with a photo of Jackson. There's very little room left for your other goals."
+    }
+  ],
+  "signes": [
+    {
+      "nom": "BÉLIER / ARIES",
+      "emoji": "♈",
+      "fr": "Le carré Soleil-Saturne met ta patience à l'épreuve. Le 1er janvier à 00h01, tu te demanderas déjà pourquoi le premier des trois albums de Jackson n'est toujours pas sorti.",
+      "en": "The Sun-Saturn square tests your patience. At 12:01 a.m. on January 1st, you'll already be wondering why the first of Jackson's three albums hasn't been released yet."
+    },
+    {
+      "nom": "TAUREAU / TAURUS",
+      "emoji": "♉",
+      "fr": "Vénus dans ton signe opposé te pousse à revoir tes priorités. Tu envisages de supprimer quelques abonnements pour économiser. Spotify bénéficie évidemment de l'immunité diplomatique.",
+      "en": "Venus in your opposite sign encourages you to reconsider your priorities. You're thinking about cancelling a few subscriptions to save money. Spotify obviously has diplomatic immunity."
+    },
+    {
+      "nom": "GÉMEAUX / GEMINI",
+      "emoji": "♊",
+      "fr": "La conjonction Soleil-Mercure stimule ta curiosité. Tu commences 2027 avec trois applications pour apprendre le chinois et la ferme intention de comprendre Jackson avant la fin de la décennie.",
+      "en": "The Sun-Mercury conjunction sparks your curiosity. You're starting 2027 with three Chinese-learning apps and every intention of understanding Jackson before the end of the decade."
+    },
+    {
+      "nom": "CANCER / CANCER",
+      "emoji": "♋",
+      "fr": "Le Soleil dans ton signe opposé t'invite à penser davantage à toi. Ta première bonne résolution concerne pourtant le sommeil de Jackson. On va reprendre depuis le début.",
+      "en": "The Sun in your opposite sign encourages you to focus more on yourself. Yet your first New Year's resolution is about Jackson getting enough sleep. Let's try that again."
+    },
+    {
+      "nom": "LION / LEO",
+      "emoji": "♌",
+      "fr": "Jupiter rétrograde dans ton signe t'invite à revoir tes ambitions. Tu voulais devenir une meilleure version de toi-même en 2027. Pour l'instant, tu as surtout changé ta photo de profil.",
+      "en": "Jupiter retrograde in your sign encourages you to reassess your ambitions. You wanted to become a better version of yourself in 2027. So far, you've mainly changed your profile picture."
+    },
+    {
+      "nom": "VIERGE / VIRGO",
+      "emoji": "♍",
+      "fr": "Le trigone Soleil-Mars stimule ton efficacité. Tu as déjà préparé un tableau Excel pour les éventuels concerts de 2027. Il contient tout, sauf les dates des concerts.",
+      "en": "The Sun-Mars trine boosts your efficiency. You've already created a spreadsheet for potential 2027 concerts. It contains everything except the concert dates."
+    },
+    {
+      "nom": "BALANCE / LIBRA",
+      "emoji": "♎",
+      "fr": "Le dernier quartier de Lune dans ton signe t'encourage à faire du tri. Tu hésites entre deux fonds d'écran de Jackson depuis décembre. L'année a changé, pas le problème.",
+      "en": "The Last Quarter Moon in your sign encourages you to declutter. You've been choosing between two Jackson wallpapers since December. The year has changed, but the problem hasn't."
+    },
+    {
+      "nom": "SCORPION / SCORPIO",
+      "emoji": "♏",
+      "fr": "Vénus dans ton signe intensifie tes passions. Tu avais décidé de commencer l'année dans le calme. Puis tu as remis Sex God dans tes écouteurs.",
+      "en": "Venus in your sign intensifies your passions. You'd decided to start the year peacefully. Then you put Sex God back on your headphones."
+    },
+    {
+      "nom": "SAGITTAIRE / SAGITTARIUS",
+      "emoji": "♐",
+      "fr": "La Lune traverse ton signe en début de semaine et réveille ton envie d'aventure. Pour toi, l'expression « voyage organisé » signifie acheter le billet de concert avant de chercher un hôtel.",
+      "en": "The Moon moves through your sign early in the week, awakening your adventurous spirit. To you, an organised trip means buying the concert ticket before looking for a hotel."
+    },
+    {
+      "nom": "CAPRICORNE / CAPRICORN",
+      "emoji": "♑",
+      "fr": "Le Soleil et Mercure dans ton signe favorisent la planification. Tu as établi ton budget annuel avec une catégorie « imprévus ». Curieusement, tous tes imprévus portent le même nom.",
+      "en": "The Sun and Mercury in your sign favour planning. You've created your annual budget with a category for unexpected expenses. Strangely, they all have the same name."
+    },
+    {
+      "nom": "VERSEAU / AQUARIUS",
+      "emoji": "♒",
+      "fr": "Pluton dans ton signe nourrit ton esprit révolutionnaire. Tu proposes que le 28 mars devienne un jour férié international. Tu ne comprends pas pourquoi les Nations unies n'y ont pas encore pensé.",
+      "en": "Pluto in your sign fuels your revolutionary spirit. You're proposing March 28 as an international public holiday. You can't understand why the United Nations hasn't thought of it yet."
+    },
+    {
+      "nom": "POISSONS / PISCES",
+      "emoji": "♓",
+      "fr": "Neptune en Bélier t'encourage à donner vie à tes rêves. Tu commences ton vision board 2027 avec une photo de Jackson. Il reste très peu de place pour les autres objectifs.",
+      "en": "Neptune in Aries encourages you to bring your dreams to life. You're starting your 2027 vision board with a photo of Jackson. There's very little room left for your other goals."
+    }
+  ],
+  "outro": {
+    "text": "✨ JACKYROSCOPE\nCosmic accuracy: questionable.\nJacky accuracy: 100%.\nFinancial advice: unavailable.",
+    "en": "✨ JACKYROSCOPE\nCosmic accuracy: questionable.\nJacky accuracy: 100%.\nFinancial advice: unavailable."
+  }
+}

@@ -777,10 +777,8 @@ def gen_sitemap(articles, jacky_editions=()):
         entries.append((art["url_fr"], lastmod, "0.7"))
         entries.append((art["url_en"], lastmod, "0.7"))
     if jacky_editions:
-        entries.extend((SITE + path, jacky_editions[0]["end"], "0.7")
+        entries.extend((SITE + path, jacky_editions[0]["start"], "0.7")
                        for path in jackyroscope.ROUTES.values())
-        entries.extend((SITE + jackyroscope.issue_url(lang, issue), issue["end"], "0.7")
-                       for issue in jacky_editions for lang in jackyroscope.ROUTES)
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, lastmod, prio in entries:
@@ -1160,7 +1158,7 @@ def build_index(articles, jacky_editions=()):
         if p["_file"] == "jackyroscope.yml" and jacky_editions:
             links = "".join(
                 '<a class="ext-link" data-lang="%s" href="%s">%s</a>' %
-                (lang, jackyroscope.issue_url(lang, jacky_editions[0]), label)
+                (lang, jackyroscope.ROUTES[lang], label)
                 for lang, label in (("fr", "Lire l’édition"), ("en", "Read the edition")))
             cards.append('<div class="project-card">%s%s</div>' % (inner, links))
         elif p["_file"] == "throwback-friday.yml":
@@ -1333,24 +1331,16 @@ def update_about_navigation():
 def gen_jackyroscope(jacky_editions):
     if not jacky_editions:
         return
-    for lang, archive in jackyroscope.ROUTES.items():
+    issue = jacky_editions[0]
+    for lang, path in jackyroscope.ROUTES.items():
         other = "en" if lang == "fr" else "fr"
-        label = "Archives du Jackyroscope" if lang == "fr" else "Jackyroscope archive"
-        format_period = lambda issue: jackyroscope.period(issue, lang, date_fr, date_en)
-        head = head_block(lang, label + " | EuroJackys", label + " · EuroJackys.",
-                          SITE + archive, SITE + jackyroscope.ROUTES["fr"],
+        dates = jackyroscope.period(issue, lang, date_fr, date_en)
+        head = head_block(lang, f"Jackyroscope · {dates} | EuroJackys",
+                          issue["intro"][lang], SITE + path,
+                          SITE + jackyroscope.ROUTES["fr"],
                           SITE + jackyroscope.ROUTES["en"])
-        body = jackyroscope.archive_body(jacky_editions, lang, format_period)
-        write_page(archive + "index.html", page_shell(lang, head, archive, body, jackyroscope.ROUTES[other]))
-        for issue in jacky_editions:
-            dates = format_period(issue)
-            path = jackyroscope.issue_url(lang, issue)
-            fr = jackyroscope.issue_url("fr", issue)
-            en = jackyroscope.issue_url("en", issue)
-            head = head_block(lang, f"Jackyroscope · {dates} | EuroJackys",
-                              issue["intro"][lang], SITE + path, SITE + fr, SITE + en)
-            body = jackyroscope.issue_body(issue, lang, dates)
-            write_page(path + "index.html", page_shell(lang, head, path, body, en if lang == "fr" else fr))
+        body = jackyroscope.issue_body(issue, lang, dates)
+        write_page(path + "index.html", page_shell(lang, head, path, body, jackyroscope.ROUTES[other]))
 
 
 def main():

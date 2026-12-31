@@ -77,3 +77,8 @@ Petit bonus : le bug qui **coupait les résumés** des articles sur l'accueil es
 
 1. Page **« Qui est Jackson Wang ? »** (`/fr/qui-est-jackson-wang/` + `/en/who-is-jackson-wang/`)
 2. Page pilier **« Jackson Wang en Europe »** — la grosse pièce du positionnement « Jackson Wang Europe », avec la chronologie de ses venues européennes
+
+
+## Jackyroscope hebdomadaire
+
+Remplacer `content/jackyroscope/current.json` par l’export JSON bilingue validé de Magic Jackyroscope, sans modifier ses textes. Le prochain déploiement actualise automatiquement la page permanente `/fr/jackyroscope/` et `/en/jackyroscope/`, ainsi que la carte Jacky Zone. Les anciennes éditions ne sont plus publiées ; les anciens liens datés redirigent vers la page courante. Git conserve les versions précédentes en cas de besoin.

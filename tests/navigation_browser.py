@@ -109,6 +109,22 @@ def weekly_recap(page, host):
     print("Weekly Recap : carte d’accueil, édition FR/EN et archives vérifiées.")
 
 
+def jackyroscope(page, host):
+    for width in (390, 768, 1440):
+        page.set_viewport_size({"width": width, "height": 850})
+        go(page, host + "/fr/fun/")
+        page.locator('#jackyroscope a.btn').click()
+        for lang in ("fr", "en"):
+            expect(page).to_have_url(host + f"/{lang}/jackyroscope/")
+            expect(page.locator("html")).to_have_attribute("lang", lang)
+            expect(page.locator(".jacky-sign")).to_have_count(12)
+            expect(page.locator(".jacky-grid")).to_be_visible()
+            no_overflow(page, (width, lang, "Jackyroscope"))
+            if lang == "fr":
+                page.locator('.lang-switch').get_by_role("link", name="EN").click()
+    print("Jackyroscope : page permanente FR/EN, 12 signes, mobile, tablette et bureau.")
+
+
 def workflows(page, host):
     page.set_viewport_size({"width": 390, "height": 850})
     go(page, host + "/fr/articles/?category=news")
@@ -195,6 +211,7 @@ if __name__ == "__main__":
             menus(page, host)
             workflows(page, host)
             weekly_recap(page, host)
+            jackyroscope(page, host)
             contact_forms(page, host)
             browser.close()
     finally:
