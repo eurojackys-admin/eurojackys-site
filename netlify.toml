@@ -1,3 +1,5 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 # EuroJackys — configuration Netlify
 # À chaque déploiement, Netlify exécute build.py qui régénère
 # les pages articles, le sitemap et le contenu statique de l'accueil.
@@ -15,3 +17,17 @@
   from = "/go/100-ways"
   to = "https://www.youtube.com/watch?v=87VRaM5_bAE"
   status = 302
+
+
+# Les anciens liens datés ouvrent la page hebdomadaire permanente.
+[[redirects]]
+  from = "/fr/jackyroscope/:edition/"
+  to = "/fr/jackyroscope/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/jackyroscope/:edition/"
+  to = "/en/jackyroscope/"
+  status = 301
+  force = true

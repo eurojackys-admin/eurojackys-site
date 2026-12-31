@@ -60,10 +60,6 @@ def load_editions(folder):
     return [editions[key] for key in sorted(editions, reverse=True)]
 
 
-def issue_url(lang, issue):
-    return ROUTES[lang] + issue["start"] + "/"
-
-
 def period(issue, lang, date_fr, date_en):
     start, end = issue["start"], issue["end"]
     a, b = date.fromisoformat(start), date.fromisoformat(end)
@@ -94,30 +90,17 @@ def issue_body(issue, lang, dates):
         name = fr if lang == "fr" else en
         cards.append(f'<section class="jacky-sign"><h2><span aria-hidden="true">{emoji}</span> '
                      f'{name}</h2>{paras(issue["signs"][index][lang])}</section>')
-    archive = "Toutes les éditions" if lang == "fr" else "All editions"
     signature = (f'<div class="jacky-outro" lang="en">{paras(issue["signature"])}</div>' if issue["signature"] else "")
-    return (f'<div class="jacky-edition"><a class="ext-link" href="{ROUTES[lang]}">{archive}</a>'
+    return (f'<div class="jacky-edition">'
             f'<h1>Jackyroscope</h1><p class="jacky-dates">{escape(dates)}</p>'
             f'<div class="jacky-intro">{paras(issue["intro"][lang])}</div>'
             f'<div class="jacky-grid">{"".join(cards)}</div>'
             f'{signature}</div>')
 
 
-def archive_body(editions, lang, format_date):
-    heading = "Archives du Jackyroscope" if lang == "fr" else "Jackyroscope archive"
-    items = []
-    for i, issue in enumerate(editions):
-        label = ("Dernière édition" if lang == "fr" else "Latest edition") if i == 0 else ""
-        badge = f'<span class="jacky-dates">{label}</span>' if label else ""
-        items.append(f'<li><a href="{issue_url(lang,issue)}">{escape(format_date(issue))}</a>{badge}</li>')
-    return f'<div class="jacky-edition"><h1>{heading}</h1><ul class="jacky-list">{"".join(items)}</ul></div>'
-
-
 def feature_html(issue, lang, dates):
-    read, archive = (("Lire l’édition", "Voir les archives") if lang == "fr" else
-                     ("Read the edition", "Browse the archive"))
+    read = "Lire le Jackyroscope" if lang == "fr" else "Read the Jackyroscope"
     return (f'<div class="fun-feature" id="jackyroscope"><h2>Jackyroscope</h2>'
             f'<p class="jacky-dates">{escape(dates)}</p>'
             f'<div class="jacky-intro">{paras(issue["intro"][lang])}</div>'
-            f'<div class="section-links"><a class="btn" href="{issue_url(lang,issue)}">{read}</a>'
-            f'<a class="ext-link" href="{ROUTES[lang]}">{archive}</a></div></div>')
+            f'<div class="section-links"><a class="btn" href="{ROUTES[lang]}">{read}</a></div></div>')
