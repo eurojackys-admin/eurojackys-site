@@ -136,7 +136,14 @@ def workflows(page, host):
     page.locator('.lang-switch').get_by_role("link", name="EN").click()
     expect(page.locator("#article-search")).to_have_value("Thank You")
     expect(page.locator("#article-category")).to_have_value("news")
-    cards.first.click()
+    # Search matches summaries as well as titles. Select a title match, not
+    # the newest result (a future article may mention Thank You in its summary).
+    matches = cards.filter(has=page.locator(".t").filter(has_text=re.compile("Thank You", re.I)))
+    assert matches.count() > 0
+    target = matches.first.get_attribute("href")
+    assert target.startswith("/en/articles/")
+    matches.first.click()
+    expect(page).to_have_url(host + target)
     expect(page.locator("main h1")).to_contain_text(re.compile("Thank You", re.I))
     page.locator('.lang-switch').get_by_role("link", name="FR").click()
     assert urlsplit(page.url).path.startswith("/fr/articles/")
