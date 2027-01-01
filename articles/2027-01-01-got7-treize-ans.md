@@ -23,6 +23,8 @@ body_en: |-
   - [January 2014: the members introduce themselves (Mnet, English subtitles)](https://www.youtube.com/watch?v=1ggqjertP6w)
   - [January 2014: Jackson demonstrates his fencing skills (Mnet)](https://www.youtube.com/watch?v=q_SbTTJ8FOc)
   - [January 16, 2014: coverage of their debut (The Korea Times)](https://www.koreatimes.co.kr/southkorea/others/20140116/new-face-from-jyp)
+
+  [Watch the EuroJackys Throwback Friday edit on Instagram](https://www.instagram.com/reel/DhqcOVJx5T-/?cnvx=Y3o4eXRwN244NW9m)
 ---
 Le 1er janvier 2014, JYP Entertainment dévoilait le nom de son nouveau groupe de sept membres : **GOT7**. Treize ans jour pour jour plus tard, revenons sur les tout premiers pas de Jackson Wang dans la musique.
 
@@ -41,3 +43,5 @@ Dans les images d’archives de cette époque, un jeune Jackson se présente com
 - [Janvier 2014 : les membres se présentent (Mnet, sous-titres anglais)](https://www.youtube.com/watch?v=1ggqjertP6w)
 - [Janvier 2014 : Jackson montre ses talents d’escrimeur (Mnet)](https://www.youtube.com/watch?v=q_SbTTJ8FOc)
 - [16 janvier 2014 : article sur les débuts du groupe (The Korea Times)](https://www.koreatimes.co.kr/southkorea/others/20140116/new-face-from-jyp)
+
+[Voir le montage Throwback Friday d’EuroJackys sur Instagram](https://www.instagram.com/reel/DhqcOVJx5T-/?cnvx=Y3o4eXRwN244NW9m)
